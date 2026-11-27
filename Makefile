@@ -1,5 +1,5 @@
 .PHONY: help setup posts serve build preview test clean rebase push \
-	comments-build comments-deploy comments-test skills-check style
+	comments-build comments-deploy comments-test skills-check style ai-score
 
 DIST := documentation/.vitepress/dist
 CACHE := documentation/.vitepress/cache
@@ -29,6 +29,7 @@ help:
 	@echo "  comments-test    Run comments unit tests and ruff (uv)"
 	@echo "  skills-check     Run the map-reduce skill offline on its fixtures (uv)"
 	@echo "  style            Lint pages for AI-writing tells with Vale (never fails on warnings)"
+	@echo "  ai-score         Score posts with local AI-text classifiers, CPU only (uv; first run downloads ~2.1 GB)"
 
 setup:
 	npm ci
@@ -95,3 +96,5 @@ STYLE_FILES ?= $(filter-out documentation/index.md documentation/rendering-test.
 
 style:
 	vale --no-wrap $(STYLE_FILES)
+ai-score:
+	uv run scripts/ai_score.py

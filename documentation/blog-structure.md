@@ -174,10 +174,29 @@ skipped. To lint one draft only:
 $ make style STYLE_FILES=documentation/my-draft.md
 ```
 
-Scoring posts with machine-learning AI-text detectors is deliberately not part
-of this toolbox yet: the local engines tried so far crashed Python on Apple
-silicon, and published benchmarks show false positives on human text that
-make a raw score misleading.
+## AI-text score
+
+`make ai-score` scores every post with two local AI-text classifiers taken
+from [sloptotal](https://github.com/pablocaeg/sloptotal): Desklib DeBERTa-v3
+and Fakespot RoBERTa. Both run on the CPU, offline, one after the other, each
+in its own subprocess with a timeout. A new Python crash report in
+`~/Library/Logs/DiagnosticReports/` rejects an engine and stops the run. The
+first run downloads about 2.1 GB of models and takes about 5 minutes. The
+report lands in `.ai-score/report.md`.
+
+Each post gets a __position__ between two baselines: 0 is the mean score of
+`fixtures/ai-score/human/` (texts the author wrote manually) and 1 is the mean
+score of `fixtures/ai-score/ai/` (unedited first drafts from a Bedrock model).
+A position near 0 reads like the author's own writing to that detector. A
+position near 1 reads like a raw AI draft. The report also lists the three most
+AI-like sentences of each post.
+
+Read the position as a comparison, never as a pass or fail. Detectors show
+false positives on human text and low recall on edited AI text, and the
+baselines are a handful of texts. If the AI baseline does not sit above every
+human text for an engine, the report says so and that engine's positions are
+not reliable. The score tells you what a third-party tool is likely to say
+before a reader does, and it is no proof of authorship.
 
 ## From blog to book
 

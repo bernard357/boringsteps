@@ -36,6 +36,7 @@ How posts are written, including the use of an AI assistant, is described in
 | `make comments-deploy` | Deploy the comments back-end (`sam deploy`, guided the first time) |
 | `make skills-check` | Run the map-reduce skill offline on its fixtures (`uv`) |
 | `make style` | Lint pages for AI-writing tells with Vale; warnings never fail it |
+| `make ai-score` | Score posts with local AI-text classifiers, CPU only (`uv`); see [blog structure](documentation/blog-structure.md#ai-text-score) |
 
 ## Local development
 
