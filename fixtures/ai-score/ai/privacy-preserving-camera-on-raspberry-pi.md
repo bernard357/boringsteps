@@ -1,0 +1,35 @@
+source: Bedrock eu.anthropic.claude-opus-4-6-v1, eu-west-3, unedited first draft
+generated: 2026-11-27
+prompt: Write a blog post of about 1000 words for a technical audience about a privacy-preserving camera on a Raspberry Pi that transmits only counters instead of images. Output only the post text in plain paragraphs, with short section titles and no code blocks.
+
+# Building a Privacy-Preserving Camera with Raspberry Pi: Transmitting Counts, Not Faces
+
+In an era where surveillance cameras are as common as streetlights, the tension between gathering useful data and respecting individual privacy has never been more acute. Whether you are monitoring foot traffic in a retail store, counting occupancy in a shared workspace, or tracking wildlife on a nature reserve, the question is the same: do you actually need to stream or store video to get the information you care about? In most cases, the answer is no. What you really want is a number — how many people walked through that door, how many cars passed that intersection, how many birds visited that feeder. This post describes an approach to building a privacy-preserving smart camera on a Raspberry Pi that performs all visual inference on the edge and transmits only aggregate counters over the network.
+
+## The Core Idea
+
+The architecture is deliberately simple. A camera module attached to a Raspberry Pi captures frames locally. An on-device inference model — typically a lightweight object detector — processes each frame to detect and count objects of interest. The raw image is then immediately discarded. The only data that ever leaves the device is a periodic counter update: a small JSON or MQTT message that might say "12 people detected in the last five minutes." No image, no video stream, no bounding box crops, and no personally identifiable information ever touch the network or a remote server. The privacy guarantee is structural, not policy-based. Even if someone intercepts the transmitted data or compromises the cloud endpoint, there is nothing visual to exploit.
+
+## Why Edge Inference Matters
+
+Performing inference on the device rather than in the cloud is the linchpin of the entire privacy model. The moment you send a raw frame to an external service for processing, you have already lost the privacy battle. Even with encrypted transport, the image exists on a remote machine where it could be logged, cached, or subpoenaed. On-device inference eliminates this risk entirely. Modern Raspberry Pi hardware — particularly the Pi 4 and Pi 5 with their quad-core ARM processors — is surprisingly capable for lightweight vision tasks. By using optimized models in TensorFlow Lite, NCNN, or ONNX Runtime, you can run MobileNet-SSD or a YOLO-based nano model at several frames per second without any additional accelerator. If you need more throughput, the Coral USB Accelerator or the Hailo-8L AI hat adds a dedicated TPU or NPU that can push inference speeds well above 30 frames per second while consuming only a few watts.
+
+## Choosing the Right Model
+
+The model choice depends on what you are counting and how much accuracy you need. For general person detection, MobileNet-SSD v2 quantized to INT8 is a solid starting point. It is small enough to run comfortably on the Pi's CPU and accurate enough for most indoor counting scenarios. If you need to distinguish between classes — people versus bicycles at an intersection, for instance — a YOLOv8-nano or YOLOv5-nano model gives you multi-class detection with a modest increase in compute. For wildlife or other specialized domains, you can fine-tune one of these architectures on a small labeled dataset using transfer learning and then quantize the result for edge deployment. The critical thing is that model accuracy does not need to be perfect for counting tasks. A model that occasionally misses a detection or double-counts will produce counters that are statistically close to ground truth over time, especially if you apply simple post-processing like centroid tracking or line-crossing logic to deduplicate counts within a time window.
+
+## The Counting Pipeline
+
+A typical pipeline works as follows. The camera captures a frame at a configurable interval — say, every 200 milliseconds. The frame is resized and normalized for the model's input dimensions. The model outputs bounding boxes and confidence scores. A simple tracker, such as a centroid-based tracker or SORT, associates detections across consecutive frames to avoid counting the same individual multiple times. When an object crosses a defined virtual line or enters a defined region of interest, the counter increments. At a configured reporting interval — every minute, every five minutes, or whenever a threshold is reached — the device publishes the counter value to an MQTT broker, an HTTP endpoint, or writes it to a local log that is periodically synced. The frame buffer is overwritten with each new capture, and no image is ever written to disk or transmitted.
+
+## Hardening the Privacy Guarantee
+
+Even though the design is privacy-preserving by architecture, there are additional steps you can take to harden the guarantee. First, disable or remove any SSH tunneling of the camera feed. If you are using the Pi's camera stack through libcamera or picamera2, configure it to operate in a memory-only mode where frames exist only in RAM and never touch the filesystem. Second, run the inference process in a sandboxed environment with no write access to storage and no network permission except to the counter reporting endpoint. Third, consider signing and attesting your firmware so that stakeholders can verify that the deployed software matches the audited, privacy-preserving build. These measures move the trust model from "trust us, we don't store images" to "verify that it is physically impossible for images to leave this device."
+
+## Real-World Applications
+
+This architecture is already finding use in a variety of settings. Retail stores use edge-counting cameras to measure foot traffic without running afoul of GDPR or state biometric privacy laws. Smart building systems use them to monitor room occupancy for HVAC optimization without collecting any personal data. Municipal planners deploy them at intersections and bike lanes to gather transportation statistics without creating a surveillance record. Conservation researchers mount them on trails and feeding stations to count species without disturbing habitats with conspicuous infrastructure.
+
+## Closing Thoughts
+
+The most responsible sensor is one that collects only what it needs. By pushing inference to a Raspberry Pi and transmitting nothing but counters, you get the analytical value of computer vision without its privacy liabilities. The hardware is inexpensive, the software stack is open source, and the privacy model is verifiable by design. For anyone tasked with gathering spatial analytics in a world that is rightly skeptical of cameras, this approach offers a compelling path forward — useful data in, harmless numbers out.
