@@ -84,5 +84,5 @@ The serverless comments system lives in `comments/`. It uses Amazon Cognito (Git
 - **`tmp/`** — scratch files and experiments; never committed, never referenced from content.
 - **`fixtures/`** — passive data only: ai-score baselines and cloudformation templates; no code.
 - **Skills in `skills/`** are outside the VitePress source so they are never published as pages.
-- **Git**: never auto-commit or auto-stage; stage specific files only; push to `main` triggers the GitHub Pages deploy.
+- **Git**: never auto-commit or auto-stage; stage specific files only; push to `main` triggers the GitHub Pages deploy. Always load the `write-git-commit` skill before committing.
 
