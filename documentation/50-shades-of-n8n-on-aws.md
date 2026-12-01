@@ -1,5 +1,5 @@
 ---
-state: draft
+state: production
 title: What 50 shades of n8n on AWS taught me
 date: 2026-12-01
 tags: [aws, n8n, cdk, finops, lessons]
