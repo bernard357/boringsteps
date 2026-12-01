@@ -1,5 +1,5 @@
 ---
-state: draft
+state: production
 title: "Right passage, wrong document? Tagged Retrieval puts the document back"
 date: 2026-12-09
 tags: [agentic, duckdb, semantic-search, tagged-retrieval, rag, frugal, reproducible]
