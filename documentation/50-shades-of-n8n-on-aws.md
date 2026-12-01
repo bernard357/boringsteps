@@ -4,7 +4,7 @@ title: What 50 shades of n8n on AWS taught me
 date: 2026-12-01
 tags: [aws, n8n, cdk, finops, lessons]
 excerpt: "The AWS building blocks are the easy part of running n8n in your own account. The hard part is n8n's own constraints, and I only found them by deploying for real, then destroying each test."
-eyebrow: Twelve deployments
+eyebrow: Agentic Infrastructure
 image: /social/50-shades-of-n8n-on-aws.png
 image_alt: A robot holding an n8n.yaml file paints a house in shades of blue, next to a fan of color swatches labeled from nano to EKS.
 ---
