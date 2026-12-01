@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <style>
+      .ink { stroke: #23262b; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+      .tag { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 21px; fill: #23262b; text-anchor: middle; }
+      .line { fill: #c3cad3; }
+    </style>
+  </defs>
+
+  <!-- sky -->
+  <rect width="1200" height="630" fill="#9ad8f2"/>
+
+  <!-- sun -->
+  <g class="ink" fill="none">
+    <line x1="600" y1="12" x2="600" y2="26"/>
+    <line x1="545" y1="40" x2="555" y2="50"/>
+    <line x1="655" y1="40" x2="645" y2="50"/>
+    <line x1="525" y1="95" x2="539" y2="95"/>
+    <line x1="675" y1="95" x2="661" y2="95"/>
+  </g>
+  <circle cx="600" cy="95" r="44" fill="#ffd84a" class="ink"/>
+  <path d="M582,72 Q592,64 604,66" fill="none" stroke="#fff3b0" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- clouds -->
+  <path class="ink" fill="#ffffff" d="M265,120 Q262,95 290,95 Q298,70 330,76 Q350,58 378,78 Q410,78 408,104 Q420,120 400,120 Z"/>
+  <path class="ink" fill="#ffffff" d="M790,90 Q788,68 812,68 Q822,48 850,54 Q870,40 892,58 Q918,60 916,80 Q928,92 910,92 Z"/>
+  <!-- birds -->
+  <path d="M460,60 q8,-8 16,0 q8,-8 16,0" fill="none" stroke="#23262b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M705,150 q7,-7 14,0 q7,-7 14,0" fill="none" stroke="#23262b" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- hills -->
+  <path class="ink" fill="#a5d86f" d="M-10,420 Q250,355 520,405 T1210,395 L1210,640 L-10,640 Z"/>
+  <path class="ink" fill="#6cc04a" d="M-10,478 Q300,438 600,468 T1210,458 L1210,640 L-10,640 Z"/>
+
+  <!-- path -->
+  <path class="ink" fill="#efd9a0" d="M565,640 L590,520 Q600,505 615,520 L660,640 Z"/>
+
+  <!-- left tree -->
+  <rect x="112" y="190" width="32" height="290" fill="#9b6a3c" class="ink"/>
+  <path class="ink" fill="#3f9a3a" d="M60,170 Q50,110 100,100 Q110,55 160,70 Q205,70 200,120 Q228,150 200,190 Q170,215 128,205 Q75,215 60,170 Z"/>
+
+  <!-- right tree -->
+  <rect x="1056" y="190" width="32" height="290" fill="#9b6a3c" class="ink"/>
+  <path class="ink" fill="#3f9a3a" d="M1004,170 Q994,110 1044,100 Q1054,55 1104,70 Q1149,70 1144,120 Q1172,150 1144,190 Q1114,215 1072,205 Q1019,215 1004,170 Z"/>
+  <circle cx="1060" cy="120" r="7" fill="#e05a47" class="ink" stroke-width="3"/>
+  <circle cx="1112" cy="150" r="7" fill="#e05a47" class="ink" stroke-width="3"/>
+  <circle cx="1030" cy="165" r="7" fill="#e05a47" class="ink" stroke-width="3"/>
+
+  <!-- clothesline -->
+  <path d="M144,235 Q600,275 1056,235" fill="none" stroke="#23262b" stroke-width="3"/>
+
+  <!-- chunk 1: Cedar -->
+  <g transform="translate(400,251) rotate(-3)">
+    <rect x="-66" y="0" width="132" height="158" rx="6" fill="#ffffff" class="ink"/>
+    <path d="M-66,6 Q-66,0 -60,0 L60,0 Q66,0 66,6 L66,40 L-66,40 Z" fill="#f4a93b" class="ink"/>
+    <text x="0" y="28" class="tag">Cedar</text>
+    <rect x="-48" y="56" width="96" height="9" rx="4" class="line"/>
+    <rect x="-48" y="76" width="80" height="9" rx="4" class="line"/>
+    <rect x="-48" y="96" width="92" height="9" rx="4" class="line"/>
+    <rect x="-48" y="116" width="64" height="9" rx="4" class="line"/>
+    <rect x="-48" y="136" width="84" height="9" rx="4" class="line"/>
+    <rect x="-50" y="-16" width="16" height="30" rx="3" fill="#c98b4f" class="ink" stroke-width="3"/>
+    <rect x="34" y="-16" width="16" height="30" rx="3" fill="#c98b4f" class="ink" stroke-width="3"/>
+  </g>
+
+  <!-- chunk 2: Birch -->
+  <g transform="translate(560,255) rotate(2)">
+    <rect x="-66" y="0" width="132" height="158" rx="6" fill="#ffffff" class="ink"/>
+    <path d="M-66,6 Q-66,0 -60,0 L60,0 Q66,0 66,6 L66,40 L-66,40 Z" fill="#ee7f93" class="ink"/>
+    <text x="0" y="28" class="tag">Birch</text>
+    <rect x="-48" y="56" width="90" height="9" rx="4" class="line"/>
+    <rect x="-48" y="76" width="96" height="9" rx="4" class="line"/>
+    <rect x="-48" y="96" width="70" height="9" rx="4" class="line"/>
+    <rect x="-48" y="116" width="88" height="9" rx="4" class="line"/>
+    <rect x="-48" y="136" width="58" height="9" rx="4" class="line"/>
+    <rect x="-50" y="-16" width="16" height="30" rx="3" fill="#c98b4f" class="ink" stroke-width="3"/>
+    <rect x="34" y="-16" width="16" height="30" rx="3" fill="#c98b4f" class="ink" stroke-width="3"/>
+  </g>
+
+  <!-- chunk 3: 2024 -->
+  <g transform="translate(720,253) rotate(-2)">
+    <rect x="-66" y="0" width="132" height="158" rx="6" fill="#ffffff" class="ink"/>
+    <path d="M-66,6 Q-66,0 -60,0 L60,0 Q66,0 66,6 L66,40 L-66,40 Z" fill="#55bcc8" class="ink"/>
+    <text x="0" y="28" class="tag">2024</text>
+    <rect x="-48" y="56" width="84" height="9" rx="4" class="line"/>
+    <rect x="-48" y="76" width="96" height="9" rx="4" class="line"/>
+    <rect x="-48" y="96" width="76" height="9" rx="4" class="line"/>
+    <rect x="-48" y="116" width="92" height="9" rx="4" class="line"/>
+    <rect x="-48" y="136" width="66" height="9" rx="4" class="line"/>
+    <rect x="-50" y="-16" width="16" height="30" rx="3" fill="#c98b4f" class="ink" stroke-width="3"/>
+    <rect x="34" y="-16" width="16" height="30" rx="3" fill="#c98b4f" class="ink" stroke-width="3"/>
+  </g>
+
+  <!-- chunk 4: Acme, the one being checked -->
+  <g transform="translate(880,247) rotate(3)">
+    <rect x="-66" y="0" width="132" height="158" rx="6" fill="#ffffff" class="ink"/>
+    <path d="M-66,6 Q-66,0 -60,0 L60,0 Q66,0 66,6 L66,40 L-66,40 Z" fill="#a08ad6" class="ink"/>
+    <text x="0" y="28" class="tag">Acme</text>
+    <rect x="-48" y="56" width="96" height="9" rx="4" class="line"/>
+    <rect x="-48" y="76" width="74" height="9" rx="4" class="line"/>
+    <rect x="-48" y="96" width="90" height="9" rx="4" class="line"/>
+    <rect x="-48" y="116" width="82" height="9" rx="4" class="line"/>
+    <rect x="-48" y="136" width="60" height="9" rx="4" class="line"/>
+    <rect x="-50" y="-16" width="16" height="30" rx="3" fill="#c98b4f" class="ink" stroke-width="3"/>
+    <rect x="34" y="-16" width="16" height="30" rx="3" fill="#c98b4f" class="ink" stroke-width="3"/>
+  </g>
+
+  <!-- sparkles near the found chunk -->
+  <path class="ink" fill="#ffd84a" stroke-width="3" d="M984,226 L990,242 L1006,248 L990,254 L984,270 L978,254 L962,248 L978,242 Z"/>
+  <path class="ink" fill="#ffd84a" stroke-width="3" d="M1012,292 L1016,302 L1026,306 L1016,310 L1012,320 L1008,310 L998,306 L1008,302 Z"/>
+
+  <!-- robot (the agent that writes contextual tags) -->
+  <g>
+    <!-- legs and feet -->
+    <rect x="166" y="520" width="20" height="40" class="ink" fill="#aeb8c3"/>
+    <rect x="206" y="520" width="20" height="40" class="ink" fill="#aeb8c3"/>
+    <ellipse cx="172" cy="564" rx="22" ry="10" class="ink" fill="#8d98a4"/>
+    <ellipse cx="220" cy="564" rx="22" ry="10" class="ink" fill="#8d98a4"/>
+    <!-- left arm, down -->
+    <path d="M156,452 L130,505" stroke="#23262b" stroke-width="20" stroke-linecap="round"/>
+    <path d="M156,452 L130,505" stroke="#c9d1da" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="128" cy="510" r="11" class="ink" fill="#aeb8c3"/>
+    <!-- body -->
+    <rect x="150" y="430" width="92" height="96" rx="16" class="ink" fill="#c9d1da"/>
+    <circle cx="196" cy="468" r="10" class="ink" fill="#3cc2d6" stroke-width="3"/>
+    <rect x="172" y="494" width="48" height="10" rx="5" fill="#9aa5b1"/>
+    <!-- right arm, raised with the new tag -->
+    <path d="M236,452 L280,334" stroke="#23262b" stroke-width="20" stroke-linecap="round"/>
+    <path d="M236,452 L280,334" stroke="#c9d1da" stroke-width="12" stroke-linecap="round"/>
+    <!-- head -->
+    <line x1="196" y1="350" x2="196" y2="326" stroke="#23262b" stroke-width="4"/>
+    <circle cx="196" cy="320" r="9" class="ink" fill="#e05a47" stroke-width="3"/>
+    <rect x="144" y="350" width="104" height="80" rx="20" class="ink" fill="#c9d1da"/>
+    <circle cx="174" cy="384" r="14" class="ink" fill="#ffffff" stroke-width="3"/>
+    <circle cx="218" cy="384" r="14" class="ink" fill="#ffffff" stroke-width="3"/>
+    <circle cx="177" cy="386" r="6" fill="#23262b"/>
+    <circle cx="221" cy="386" r="6" fill="#23262b"/>
+    <ellipse cx="160" cy="408" rx="8" ry="5" fill="#f4a3b4"/>
+    <ellipse cx="232" cy="408" rx="8" ry="5" fill="#f4a3b4"/>
+    <path d="M184,410 Q196,420 208,410" fill="none" stroke="#23262b" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- the contextual tag in the robot's hand -->
+  <g transform="translate(282,296) rotate(-10)">
+    <path d="M-48,-20 L50,-20 Q56,-20 56,-14 L56,14 Q56,20 50,20 L-48,20 L-62,0 Z" fill="#ffd84a" class="ink"/>
+    <circle cx="-46" cy="0" r="5" fill="#ffffff" class="ink" stroke-width="3"/>
+    <text x="6" y="8" class="tag" style="font-size:20px">rollback</text>
+  </g>
+  <circle cx="282" cy="328" r="12" class="ink" fill="#aeb8c3"/>
+
+  <!-- duck with a magnifying glass -->
+  <g>
+    <path d="M968,470 L918,388" stroke="#23262b" stroke-width="16" stroke-linecap="round"/>
+    <path d="M968,470 L918,388" stroke="#9b6a3c" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="900" cy="360" r="34" fill="#dff4fb" fill-opacity="0.55" class="ink" stroke-width="6"/>
+    <path d="M882,346 Q890,336 904,336" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="1012" cy="530" rx="62" ry="40" class="ink" fill="#ffd23f"/>
+    <path d="M1067,514 Q1098,502 1090,532 Q1082,548 1062,542 Z" class="ink" fill="#ffd23f"/>
+    <circle cx="984" cy="468" r="34" class="ink" fill="#ffd23f"/>
+    <path d="M956,464 L922,472 Q924,486 956,484 Z" class="ink" fill="#f5893a"/>
+    <circle cx="974" cy="458" r="6" fill="#23262b"/>
+    <circle cx="976" cy="456" r="2" fill="#ffffff"/>
+    <ellipse cx="992" cy="484" rx="7" ry="4" fill="#f4a3b4"/>
+    <path d="M1040,512 Q1004,506 992,528 Q1010,554 1052,538 Z" class="ink" fill="#f6c22c"/>
+    <path d="M992,568 L988,582 M1028,568 L1032,582" stroke="#f5893a" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- flowers -->
+  <g class="ink" stroke-width="3">
+    <line x1="70" y1="560" x2="70" y2="590"/><circle cx="70" cy="555" r="8" fill="#ffffff"/>
+    <line x1="330" y1="540" x2="330" y2="572"/><circle cx="330" cy="535" r="8" fill="#ffd84a"/>
+    <line x1="460" y1="575" x2="460" y2="605"/><circle cx="460" cy="570" r="8" fill="#ee7f93"/>
+    <line x1="760" y1="560" x2="760" y2="592"/><circle cx="760" cy="555" r="8" fill="#ffffff"/>
+    <line x1="1130" y1="545" x2="1130" y2="577"/><circle cx="1130" cy="540" r="8" fill="#ee7f93"/>
+  </g>
+</svg>
