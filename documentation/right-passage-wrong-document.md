@@ -13,7 +13,7 @@ image_alt: A robot hangs a new tag on a clothesline of tagged pages, while a duc
 
 ![Chunks hang on a clothesline, each with a tag that names its document: Cedar, Birch, 2024, Acme. A robot brings a contextual tag written for a section, and a duck finds the right chunk by its tag.](./media/tagged-retrieval/tags-on-chunks.png)
 
-This story is ours. We lived it over several weeks, while we improved the search of [duckdb-vectors](https://github.com/bernard357/duckdb-vectors), the frugal search library that we [introduced earlier](/duckdb-vectors), for retrieval-augmented generation (RAG). We tell it through the eyes of a knowledge manager, because this is the person who faces the problem first, and who has to fix it.
+This story is ours. We lived the work over several weeks, while we improved the search of [duckdb-vectors](https://github.com/bernard357/duckdb-vectors), the frugal search library that we [introduced earlier](/duckdb-vectors), for retrieval-augmented generation (RAG). We tell it through the eyes of a knowledge manager, because this is the person who faces the problem first, and who has to fix it. The Cedar and Birch pages are the example that opens the story; the corpus and the measurements are real.
 
 We call this pattern Tagged Retrieval, and each chapter is one idea, its implementation, the progress it brought, and the obstacle that came next. The commands are those of `duckdb-vectors`, but the patterns are not specific to it. You can apply Tagged Retrieval with any search stack.
 
