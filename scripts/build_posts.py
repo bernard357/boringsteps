@@ -5,6 +5,10 @@ Scans every root documentation/*.md carrying a ``date:`` field, reads its
 frontmatter and first paragraph, and writes a newest-first JSON index to
 documentation/public/posts.json.
 
+``state:`` decides whether a page is built at all; ``date:`` decides when it
+joins this index, the Atom feed, and ``llms.txt``. A post dated after the
+reference day is therefore served but unlisted until that day.
+
 Standard library only — post frontmatter is a small, known subset of YAML
 (scalars plus an inline ``tags: [a, b]`` list), so no PyYAML dependency.
 """
@@ -98,9 +102,36 @@ def is_published(meta: dict[str, object], allowed: list[str]) -> bool:
     return str(meta.get("state", "")) in allowed
 
 
+def reference_day() -> str:
+    """Reference date of the release gate, as YYYY-MM-DD.
+
+    Defaults to the UTC date so a scheduled run is deterministic whatever the
+    runner timezone. ``TODAY=YYYY-MM-DD`` overrides it to preview the queue as
+    it will look on that day. A malformed value stops the build: falling back
+    to the clock would silently publish or hide the wrong set.
+    """
+    raw = os.environ.get("TODAY", "").strip()
+    if not raw:
+        return datetime.now(UTC).date().isoformat()
+    try:
+        return datetime.strptime(raw, "%Y-%m-%d").date().isoformat()
+    except ValueError:
+        raise SystemExit(f"TODAY must be a YYYY-MM-DD date, got {raw!r}") from None
+
+
+def is_released(meta: dict[str, object], reference: str) -> bool:
+    """Release gate: a post is listed once its ``date`` is on or before today.
+
+    ``state`` owns existence, ``date`` owns listing. Both sides are date-only
+    ISO 8601 values, so they compare correctly as strings.
+    """
+    return str(meta.get("date", "")) <= reference
+
+
 def collect_posts() -> list[dict[str, object]]:
     posts: list[dict[str, object]] = []
     allowed = matching_states()
+    reference = reference_day()
     for path in sorted(DOCS.glob("*.md")):
         if path.name in EXCLUDE:
             continue
@@ -111,6 +142,8 @@ def collect_posts() -> list[dict[str, object]]:
         if "date" not in meta:
             continue
         if not is_published(meta, allowed):
+            continue
+        if not is_released(meta, reference):
             continue
         slug = path.stem
         posts.append(

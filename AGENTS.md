@@ -48,6 +48,7 @@ boringsteps/
 - Posts live as `documentation/<slug>.md` at the root — flat URL, no `/blog` segment.
 - A page is a **post** when it carries a `date:` frontmatter field. Do not set `layout:`.
 - A post is published only when `state: production` is in its frontmatter; without it, the page is excluded from the production build (fail-closed filter in `config.mts`).
+- A post dated in the future is built but unlisted until its day: `date:` gates the index, the Atom feed, `llms.txt` and the home redirect (`scripts/build_posts.py`), while `state:` alone gates existence. The site rebuilds daily at 00:05 UTC; `TODAY=YYYY-MM-DD make build` previews the queue as it will look that day.
 - **Never rename a published slug** — external links break permanently.
 - Minimum frontmatter:
 
@@ -71,7 +72,7 @@ state: production
 3. Rework the draft — add first-hand context, bring it to Bernard's voice (`@bernard-paques` skill).
 4. Verify every figure, command, and claim against its source; cut anything unverifiable.
 5. Run `make style` and `make ai-score`; fix Vale warnings before publishing.
-6. Switch `state: production` and push to `main`.
+6. Set `date:` to today or to a future release day, switch `state: production`, and push to `main`.
 
 ## Comments back-end
 
@@ -81,6 +82,7 @@ The serverless comments system lives in `comments/`. It uses Amazon Cognito (Git
 
 - **Invoke Python scripts directly** — `python3 scripts/build_posts.py`, or `uv run` for scripts with their own dependencies. Never activate a venv.
 - **No `state:` = not published** — the fail-closed filter excludes any page without a matching state in CI.
+- **Future `date:` = not listed** — the page is built and reachable, but absent from `posts.json`, `atom.xml`, `llms.txt` and the home redirect until the build reaches its day.
 - **`tmp/`** — scratch files and experiments; never committed, never referenced from content.
 - **`fixtures/`** — passive data only: ai-score baselines and cloudformation templates; no code.
 - **Skills in `skills/`** are outside the VitePress source so they are never published as pages.

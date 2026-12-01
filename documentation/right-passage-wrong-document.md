@@ -1,7 +1,7 @@
 ---
 state: draft
 title: "Right passage, wrong document? Tagged Retrieval puts the document back"
-date: 2026-12-01
+date: 2026-12-09
 tags: [agentic, duckdb, semantic-search, tagged-retrieval, rag, frugal, reproducible]
 excerpt: "A knowledge manager finds that the agent answers with the right passage from the wrong document. Seven chapters later, the chunks carry tags that name their document, and the gain is measured on four corpora. A field report on Tagged Retrieval, with every number reproducible."
 eyebrow: Better search

@@ -114,7 +114,8 @@ URL, so the front door always reflects the most recent writing with no manual
 edit. `/history` lists every post newest-first. Each post page carries a
 data-driven previous/next bar (older/newer in publication order), computed from
 `posts.json`; on the newest post the "older" link is the previous-post
-navigation.
+navigation. A post whose date has not come is built and served, but absent from
+`posts.json`, so its page carries no older/newer bar until it is released.
 
 ## Atom feed
 
@@ -125,7 +126,13 @@ across a domain change. The feed is build-generated (git-ignored) and
 discoverable via a `<link rel="alternate" type="application/atom+xml">` tag and
 a feed icon in the top navigation.
 
-## Publication states
+## Publication
+
+Two frontmatter fields decide what a reader sees, and they answer different
+questions: `state` decides whether a page exists, `date` decides when it joins
+the lists.
+
+### Publication states
 
 Whether a page reaches the production site is governed by its frontmatter
 `state` and the `MATCHING_STATES` build variable — a fail-closed allow-list.
@@ -143,11 +150,31 @@ Whether a page reaches the production site is governed by its frontmatter
 The filter lives in `.vitepress/config.mts`, which scans page frontmatter and
 adds non-matching pages to `srcExclude` at build time.
 
-`scripts/build_posts.py` applies the same rule, so the posts index
-(`posts.json`), the Atom feed (`atom.xml`), and `llms.txt` list exactly the
-pages VitePress publishes. With `MATCHING_STATES` set, a draft never becomes
-the newest entry in `posts.json`, so the home-page redirect, the feed, and
-`llms.txt` never point at a page that was not built.
+### Publication dates
+
+`date:` is a release date, not only a sort key. `scripts/build_posts.py` drops
+posts dated after the reference day from `posts.json`, `atom.xml` and
+`llms.txt`, so a post is written ahead of time and appears on its day. The page
+itself is still built and served: `state` owns existence, `date` owns listing.
+
+The reference day is the UTC date of the build. Set `TODAY=YYYY-MM-DD` to
+preview the queue as it will look on that day:
+
+```bash
+TODAY=2027-01-15 make build
+```
+
+A malformed `TODAY` stops the build rather than silently choosing a set. A
+daily GitHub Actions schedule rebuilds the site at 00:05 UTC, so a due post is
+released without a push. GitHub disables scheduled workflows in a public
+repository after 60 days without activity, which leaves a due post unlisted
+until the next push.
+
+Inside the generated artifacts the two rules combine. The index, the feed and
+`llms.txt` list a post when its `state` is allowed **and** its `date` is on or
+before the reference day, which is a subset of the pages VitePress builds. The
+newest listed post feeds the home redirect; the page of a future-dated post
+remains reachable at its URL and stays in the sitemap and in local search.
 
 ## Style lint
 
