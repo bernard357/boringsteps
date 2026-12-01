@@ -11,6 +11,8 @@ image_alt: A robot holding an n8n.yaml file paints a house in shades of blue, ne
 
 # What 50 shades of n8n on AWS taught me
 
+![A robot holding an n8n.yaml file paints a house in shades of blue, next to a fan of color swatches labeled from nano to EKS.](./media/n8n/50-shades-of-n8n-on-aws.png)
+
 [n8n](https://n8n.io) is a workflow automation tool that many teams now use to build AI agents, and a growing number of them want it inside their own AWS account. The reasons are concrete: data stays in the account, workflows can reach Amazon Bedrock, S3 or RDS with IAM, and the bill follows the usage. The usual path is to pick a template on GitHub and deploy it. Each template I looked at picks one architecture: one Fargate task with EFS, or queue mode with a fixed shape, or EKS for an Enterprise license. Then the template works for the demo, and the trouble starts later, at runtime, on details that no template mentions.
 
 I wanted to know what it really takes. So I described the deployment options of n8n as one YAML grammar, compiled it to AWS CDK, and deployed about a dozen shapes to a real account, one after the other, before destroying each of them.
