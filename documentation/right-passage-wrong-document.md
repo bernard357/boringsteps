@@ -21,7 +21,7 @@ In a nutshell:
 
 - Chunks lose the facts that identify their document.
 - To improve retrieval, project a few metadata values, plus the title and headings, into the text that both indexes see.
-- On contextual questions this avoids 21% to 29% of top-20 failures.
+- On contextual questions this avoids 24% to 29% of top-20 failures.
 - Every number here has a command and an expected output.
 
 Our knowledge manager runs an engineering knowledge base: 252 Markdown pages of runbooks, workbooks and templates, cut into 5,293 chunks, and served to coding agents in the IDE over the Model Context Protocol (MCP). One morning, a colleague complains. The agent was asked for the rollback procedure of Cedar, and it answered with the rollback procedure of Birch.
@@ -38,18 +38,18 @@ He then looks for other look-alike passages, from different pages, and he finds 
 
 The protocol was fixed before any tag was written, so nothing could be tuned to it:
 
-- __Corpora.__ The engineering pages (252 pages, 5,293 chunks), LegalBench-RAG and FinanceBench. The Anthropic code set is a separate bar, not one of the nine tests below.
+- __Corpora.__ The engineering pages (252 pages, 5,293 chunks), LegalBench-RAG and FinanceBench. The Anthropic code set is a separate bar, not one of the six tests below.
 - __Questions.__ 362 local questions, written from one passage, and 255 contextual questions, written for one of two look-alike passages from different pages. The pages are split once, by page, into development (199 questions) and test (418).
 - __Golden passages.__ Several search systems each return their top 20; a model grades each pair without seeing a tag or a context. A passage graded 1 or more is golden.
 - __Human audit.__ A person grades 176 passages, over 60 questions, blind, and rates all 60 questions realistic. The grades agree with the model at a Cohen's kappa of 0.736.
-- __Scores.__ Pass@20 on the test split, in hybrid search, with the three embedding models. A gain counts when the 95% paired bootstrap interval excludes zero and a Holm correction over the nine tests leaves it standing.
+- __Scores.__ Pass@20 on the test split, in hybrid search, with two embedding models: potion, a static model, and bge-small, a transformer. Both read up to 512 tokens of each chunk. A gain counts when the 95% paired bootstrap interval excludes zero and a Holm correction over the registered tests leaves it standing.
 - __Decision rules.__ Written in public issues 65 and 75 before any test split was scored.
 
 ## Chapter one - where a bigger model does not help
 
-The first idea is the obvious one. The default model of `duckdb-vectors` is potion, a small static model of 256 dimensions. He tries MiniLM and bge-small, two transformer models of 384 dimensions, which still run on a laptop CPU.
+The first idea is the obvious one. The default model of `duckdb-vectors` is potion, a small static model of 256 dimensions. He tries bge-small, a transformer model of 384 dimensions, which still runs on a laptop CPU.
 
-There is progress. On questions that need the page to be answered, the share of right passages in the top 20, the Pass@20 score, goes from 0.632 with potion to 0.655 with MiniLM, and to 0.746 with bge-small. However, one question in four still fails with the best model, and the Cedar complaint is still there.
+There is progress. On questions that need the page to be answered, the share of right passages in the top 20, the Pass@20 score, goes from 0.632 with potion to 0.746 with bge-small. However, one question in four still fails with the better model, and the Cedar complaint is still there.
 
 Unless stated otherwise, a gain in this story is an absolute change in Pass@20, on a 0 to 1 scale. We measure retrieval, not the quality of the answer that a model writes from it.
 
@@ -111,9 +111,9 @@ Which tags are worth projecting? The evidence has to be checkable by others, so 
 
 | Corpus | Tags projected from existing metadata | Absolute gain in Pass@20 (0 to 1), hybrid search |
 | --- | --- | --- |
-| SEC filings, [FinanceBench](https://arxiv.org/abs/2311.11944) | Company, document type, period, sector | +0.105 with MiniLM, +0.127 with bge-small, nothing with potion |
-| Contracts and policies, [LegalBench-RAG](https://arxiv.org/abs/2408.10343) | Collection, document name | +0.055 to +0.141, depending on the model |
-| The code set of Anthropic's Contextual Retrieval | Repository, directory, file extension | Nothing, and -0.095 with MiniLM in vector search |
+| SEC filings, [FinanceBench](https://arxiv.org/abs/2311.11944) | Company, document type, period, sector | +0.127 with bge-small, nothing with potion |
+| Contracts and policies, [LegalBench-RAG](https://arxiv.org/abs/2408.10343) | Collection, document name | +0.055 with potion, +0.141 with bge-small |
+| The code set of Anthropic's Contextual Retrieval | Repository, directory, file extension | Nothing |
 
 People ask about a company and a period, and about a contract by its name. Nobody asks about code by its file extension.
 
@@ -126,11 +126,11 @@ $ duckdb-vectors index ./pages --recursive \
     --tag-bm25
 ```
 
-Does it help? The decision rule was written before measuring, in a public [project issue](https://github.com/bernard357/duckdb-vectors/issues/75): such tags become a default of `duckdb-vectors` if their gain counts on at least three of the four corpora with two of the three models, with no loss anywhere, and if potion embeds them in less than 20% more time.
+Does it help? The decision rule was written before measuring, in a public [project issue](https://github.com/bernard357/duckdb-vectors/issues/75): such tags become a default of `duckdb-vectors` if their gain counts on at least three of the four corpora with at least two models, with no loss anywhere, and if potion embeds them in less than 20% more time.
 
-On the engineering pages, the headings alone gain +0.055 with potion, +0.071 with MiniLM and +0.056 with bge-small, on questions that need the page. On contracts, the title and the headings together gain +0.096 to +0.151. Every point estimate is positive, and none of the 96 intervals lies below zero.
+On the engineering pages, the headings alone gain +0.055 with potion and +0.056 with bge-small, on questions that need the page. On contracts, the title and the headings together gain +0.096 and +0.150. For these tags, every point estimate is positive, and no interval lies below zero.
 
-Still, the rule is not met. On the code set and on FinanceBench, with 162 and 110 test questions, the intervals are too wide for most gains to survive the correction for multiple comparisons, so the default stays empty. The headings come closest, with a counted gain on three corpora with bge-small and on two with each of the other models. Titles and headings are the first tags to try when a knowledge base has no other, and they make the embedding 4% to 12% slower with potion.
+Still, the rule is not met. On the code set and on FinanceBench, with 162 and 110 test questions, the intervals are too wide for most gains to survive the correction for multiple comparisons, so the default stays empty. The headings come closest, with a counted gain on three corpora with bge-small and on two with potion. Titles and headings are the first tags to try when a knowledge base has no other, and they make the embedding 4% to 12% slower with potion.
 
 Nobody wants to type these flags at every run. So the tags are declared once, in a manifest named `.duckdb-vectors.yaml` at the root of the knowledge base, which is committed with the pages:
 
@@ -189,7 +189,7 @@ The measure is clear, and it is not good news. The two fields change Pass@20 by 
 
 The next idea comes from [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval), published by Anthropic in 2024. For each chunk, a model reads the whole document and writes one or two sentences that situate the chunk in it. The context is put in front of the chunk before it is embedded, and before it enters the keyword index. Anthropic reported 35% fewer failures in the top 20 with the embedding alone, and 49% with both indexes, as an average over four datasets.
 
-He likes the idea, but not where the model call sits. In the original setup, the model is called for each chunk inside the indexing pipeline. The pages had just been indexed with three embedding models, with and without the keyword index, and with several sets of tags. With contexts written inside the pipeline, each of those runs calls the model again. In addition, the contexts stay a by-product of the pipeline, and nobody can review them.
+He likes the idea, but not where the model call sits. In the original setup, the model is called for each chunk inside the indexing pipeline. The pages had just been indexed with several embedding models, with and without the keyword index, and with several sets of tags. With contexts written inside the pipeline, each of those runs calls the model again. In addition, the contexts stay a by-product of the pipeline, and nobody can review them.
 
 The following diagram shows where the model call sits in each case:
 
@@ -225,24 +225,24 @@ annotation:
 
 Does moving the context out of the pipeline lose anything? This was checked directly. On the same pages and with the same models, section tags read from the files give the same results as the same contexts added by code at indexing time: every interval of the difference spans zero, except bge-small in hybrid search, which is slightly better with section tags.
 
-One obstacle shows up before any measure. A section tag is about 50 words, and the tags report warns that 137 of the 5,293 chunks, with their tags, would exceed the input window of the embedding model, so their end would be cut. These chunks are watched, and the report is checked again after every change of tags.
+One obstacle shows up before any measure. A section tag is about 50 words, and an embedding model reads a limited number of tokens, 512 for potion and bge-small. With the tag in front, 309 of the 5,293 chunks exceed this window for potion, and 253 for bge-small, against 121 and 93 without it, so their end is cut from the embedding. The keyword index still reads them whole. These chunks are watched, and the tags report counts them again after every change of tags.
 
 The next check is against the bar of Anthropic, on their own code set, with the same 248 questions and a baseline equal to the published one:
 
-| Failures avoided in the top 20 | Anthropic's report | potion-256 | MiniLM-384 | bge-small-384 |
-| --- | --- | --- | --- | --- |
-| In the embedding, vector search | 35% | 33% | 46% | 62% |
-| In both indexes, hybrid search | 49% | 33% | 58% | 56% |
+| Failures avoided in the top 20 | Anthropic's report | potion-256 | bge-small-384 |
+| --- | --- | --- | --- |
+| In the embedding, vector search | 35% | 33% | 62% |
+| In both indexes, hybrid search | 49% | 33% | 56% |
 
-Take this comparison with care. Anthropic's figures are averages over four datasets, with large embedding models and Claude 3 Haiku, while ours come from the code set only, with three small models on a laptop and Claude Haiku 4.5. The match is in size, not in detail.
+Take this comparison with care. Anthropic's figures are averages over four datasets, with large embedding models and Claude 3 Haiku, while ours come from the code set only, with two small models on a laptop and Claude Haiku 4.5. The match is in size, not in detail.
 
-And on the engineering pages, at last, the complaint gets an answer. On the contextual questions, section tags gain +0.088 with potion, +0.071 with MiniLM and +0.074 with bge-small, and avoid 21% to 29% of failures. Local questions gain less in every case, which is what a control should show.
+And on the engineering pages, at last, the complaint gets an answer. On the contextual questions, section tags gain +0.088 with potion and +0.074 with bge-small, and avoid 24% to 29% of failures. Local questions gain less in every case, which is what a control should show.
 
-On the two public corpora, the gains with section tags reach +0.147 on contracts and +0.242 on SEC filings with MiniLM. Seven of the nine tests count as a gain. The nine tests are the three models on the engineering pages, LegalBench-RAG and FinanceBench; the code set is the bar above, not one of the nine.
+On the two public corpora, the gains with section tags reach +0.121 on contracts and +0.124 on SEC filings with bge-small. Four of the six tests count as a gain. The six tests are the two models on the engineering pages, LegalBench-RAG and FinanceBench; the code set is the bar above, not one of the six.
 
-The two that do not count are potion on the two public corpora. A static model averages its token vectors, so a 50-word tag moves its embedding less than it moves a transformer's. This is our hypothesis, and these runs do not test it.
+The two that do not count are potion on the two public corpora. A static model averages its token vectors, so a 50-word tag moves its embedding less than it moves a transformer's. There is a second candidate: with the tag in front, 25% of the contract chunks and 38% of the SEC chunks exceed the window of potion, against 4% and 9% without it, so their end is cut. These are hypotheses, and these runs test neither.
 
-In addition, the layers add up: on the contracts, document names and section tags together give the best result of all, +0.104, +0.232 and +0.183 for the three models.
+In addition, the layers add up: on the contracts, document names and section tags together give the best result of all, +0.104 with potion and +0.183 with bge-small.
 
 There were obstacles on the way. The first large run stopped on the daily token quota of the account, and the large corpora moved to Amazon Bedrock batch jobs, which have their own quotas and cost half as much. At the time, this took a separate script to submit the jobs and to fetch their results. Now, with a `batch` section in the manifest, `annotate` submits the jobs itself and exits with status 3 while they run. Running the same command again, by hand or from a scheduler, is the whole procedure.
 
@@ -322,8 +322,10 @@ There are also limits to these results:
 
 - The engineering pages are private, and their questions were generated by a model, with a human audit of 60 questions. The judge's golden passages were audited separately: 176 passages over the same 60 questions.
 - FinanceBench has 110 test questions only, so its intervals are wide.
-- We tested three small embedding models, one prompt and one model for section tags, and we did not test the reranking step of Anthropic, which brought their reduction of failures to 67%.
+- We report two small embedding models, one prompt and one model for section tags, and we did not test the reranking step of Anthropic, which brought their reduction of failures to 67%.
 - A section tag is shared by all chunks of its section, and we did not measure the difference with a context per chunk.
+- A third embedding model of the runs reads only 128 tokens of a chunk, and missed the end of most chunks, so its results are left out.
+- An embedding model cuts every chunk past its window. The tags in front are always read, but the end of a long chunk is not.
 - A 50-word tag made bge-small 31% slower to embed, from 69 to 91 ms per chunk.
 - The thresholds of the tags report are provisional.
 
