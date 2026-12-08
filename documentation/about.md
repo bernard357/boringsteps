@@ -28,7 +28,7 @@ And by Amazon's leadership principle: [Frugality](https://amazon.jobs/content/en
 
 ## How these posts are made
 
-I write these posts with an AI assistant, [Kiro](https://kiro.dev). It produces a first draft from material I give it: my notes, the code and issues of the project, and the measurements I ran myself. I then rework the draft, check every figure, command, and claim against its source, and cut what I would not sign. The positions are mine, and so are the mistakes.
+I write these posts with AI assistants: [Claude](https://claude.ai), [OpenCode](https://opencode.ai/), [Kiro](https://kiro.dev). I am also researching with [Gemini](https://gemini.google.com/) and [Perplexity.ai](https://www.perplexity.ai/). Draft pages are produced by agents from material exposed to them: my notes, the code and issues of the project, and the measurements I ran myself. I then rework the draft, check every figure, command, and claim against its source, and cut what I would not sign. The positions are mine, and so are the mistakes.
 
 ## The author
 
