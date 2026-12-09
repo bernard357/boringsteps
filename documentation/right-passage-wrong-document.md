@@ -52,8 +52,6 @@ For example, a Pass@20 of 0.75 means that 3 questions out of 4 get a right passa
 
 We also count failures avoided. In the previous example, failures go from 37% of the questions to 28%. In other terms, about one failure in four is avoided. Note that we measure the search, not the quality of the answer that a model writes from it.
 
-Measures can fool their author, so the protocol was fixed before any tag was written. It is described in [How the numbers were produced](#how-the-numbers-were-produced), after the story itself.
-
 ## Chapter one - where a bigger model does not help
 
 We started with the most obvious idea we could find: use a better embedding model. The default model of `duckdb-vectors` is potion, a small static model. A static model keeps one fixed vector per word, and averages the vectors of the words of a chunk. This is fast and cheap, but it ignores the order of words. Its vectors have 256 numbers, or dimensions.
