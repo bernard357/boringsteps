@@ -139,7 +139,7 @@ $ duckdb-vectors index ./pages --recursive \
 
 Does it help? On the engineering pages, the headings alone gain +0.055 with potion and +0.056 with bge-small, on questions that need the page. On contracts, the title and the headings together gain +0.096 with potion and +0.150 with bge-small. For these tags, every measured gain is positive, and no margin of error points to a loss.
 
-Still, the rule is not met. The code set has 162 test questions, and FinanceBench has 110. With so few questions, the margin of error is wide, and most gains could be luck.  Titles and headings are the first tags to try when a knowledge base has no other.
+Still, these gains do not count everywhere. The code set has 162 test questions, and FinanceBench has 110. With so few questions, the margin of error is wide, and most gains could be luck. Titles and headings are the first tags to try when a knowledge base has no other.
 
 Nobody wants to type these flags at every run. So we introduced a manifest file named `.duckdb-vectors.yaml` that is placed at the root of the knowledge base. This file is committed with the pages:
 
@@ -156,11 +156,11 @@ tags:
 
 From then on, `duckdb-vectors index` needs no flag, and `duckdb-vectors config` says where each value comes from. A flag or an environment variable still wins over the manifest, so a container or a pipeline can override it.
 
-So it seems that the injection of tags may improve the quality of search. What we need now is a more systematic ways of working.
+So it seems that the injection of tags may improve the quality of search. What we need now is a more systematic way of working.
 
 ## Chapter three - where the benchmark, not the tags, was the problem
 
-Before deploying tags, their effect had to be measured. This needs a benchmark: a set of test questions, each with the passages that answer it. We prompt a language model to wrote 500 questions from passages of the knowledge base. Then the search was scored with and without tags. The result was disappointing, with no measurable effect.
+Before deploying tags, their effect had to be measured. This needs a benchmark: a set of test questions, each with the passages that answer it. We prompt a language model to write 500 questions from passages of the knowledge base. Then the search was scored with and without tags. The result was disappointing, with no measurable effect.
 
 Is the idea wrong? No, the benchmark is. Each question was written by looking at one passage only. By construction, its words are in the passage, and the passage answers it alone. Nothing was lost when this passage was cut from its page, so no tag can help such a question. A benchmark built only this way concludes that tags are useless, whatever their quality.
 
@@ -190,7 +190,7 @@ $ duckdb-vectors evaluate-retrieval --split dev \
 
 If you have a search log, then start with `duckdb-vectors import-questions` instead. Real questions say what your users want, and generated ones only fill the gap.
 
-At this stage we have a robust evaluation pipeline. Let deep dive in various ways to tag our documentation pages.
+At this stage we have a robust evaluation pipeline. Let us look at various ways to tag our documentation pages.
 
 ## Chapter four - where a precise classifier changes nothing
 
@@ -326,11 +326,11 @@ Run the check on every pull request that touches pages. Since it is a command of
 
 In addition, `duckdb-vectors status` lists the pages whose tags are missing or stale, next to the state of the index. It also tells what to run next. Writing the tags again stays a deliberate step. Someone runs `annotate` and commits the new tags, so they are reviewed with the change of text. Note that the `crc` covers the whole body of the page, so a typo fix marks the whole page as stale.
 
-At this stage, continuous integration can spot tags that need some refresh, and sidematter setup can be fully automated. The colleague who complained gets the rollback procedure of Cedar now. He will continue to get ir right throughout future modifications of the documentation pages.
+At this stage, continuous integration can spot tags that need some refresh, and sidematter setup can be fully automated. The colleague who complained gets the rollback procedure of Cedar now. He will continue to get it right throughout future modifications of the documentation pages.
 
 ## Epilogue - Reflections on knowledge management
 
- Looking back at this story, knowledge management efforts on RAG can be layered from the cheapest effort to the largest one:
+Looking back at this story, knowledge management efforts on RAG can be layered from the cheapest effort to the largest one:
 
 1. Look at the passages that come back, and check whether they come from the wrong document.
 2. Project the title, the headings, and the metadata that people name in their questions. Put them in both the embedding and the keyword index. It costs nothing.
@@ -347,7 +347,7 @@ The order matters more than any single step. Here is what the chapters taught, i
 - __The model call can leave the indexing path.__ Section tags are written once per page edit, and they keep the gain of Contextual Retrieval. After that, every indexing needs no model, whatever the embedding model or the chunk size. On the other hand, a tag can be precise and consistent, and still useless. We do not recommend page tags derived by a model.
 - __Machine text belongs next to the pages, and what is written once can go stale.__ A sidematter file keeps the pages as people wrote them, and what people write always wins. A fingerprint stored with the tags makes the freshness check free, so `annotate --check` can run on every pull request.
 
-PLease consider that grounding here is limited to engineering direction. Look cautiously at our results:
+Please consider that grounding here is limited to engineering direction. Look cautiously at our results:
 
 - Our documentation pages are private, and their questions were generated by a model. A person audited 60 of these questions, and 176 golden passages over the same 60 questions.
 - FinanceBench has 110 test questions only, so its margin of error is wide.
