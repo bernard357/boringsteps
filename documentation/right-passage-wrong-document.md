@@ -206,7 +206,7 @@ As a consequence, we removed page-level classification from `duckdb-vectors` in 
 
 The tagging based on documentation statistics does not work. We have to look more precisely at unique characteristics of each individual chunk.
 
-## Chapter five - where section tags match Contextual Retrieval without a model call
+## Chapter five - where section tags match Contextual Retrieval with fewer model calls
 
 The next idea comes from [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval), published by Anthropic in 2024. For each chunk, a model reads the whole document. Then it writes one or two sentences that situate the chunk in the document. This context is put in front of the chunk, before it is embedded and before it enters the keyword index. Anthropic reported 35% fewer failures in the top 20 with the embedding alone, and 49% with both indexes. These figures are averages over four datasets.
 
