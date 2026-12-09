@@ -1,0 +1,25 @@
+Your RAG agent found the right passage. From the wrong document.
+
+Someone asked an agent for the rollback procedure of Cedar. The agent answered with the rollback procedure of Birch. The passage was relevant, well written, and nearly identical to the right one. Only the product name was missing. It sits in the title of the page, and not in the chunk.
+
+This is a common trap of retrieval-augmented generation (RAG). Pages are cut into chunks, and each chunk loses the facts that say where it comes from. A bigger embedding model does not fix it. No model can embed what is not in the text.
+
+So we put the document back. We call the pattern Tagged Retrieval:
+
+→ Write a few tags in front of each chunk: the title, the headings, and the metadata that people name in their questions.
+→ Put the tags in the vector index and in the keyword index. In our runs, the keyword index nearly doubled the gain.
+→ Write a context for each section once, next to the page, instead of a model call for each chunk at every indexing.
+→ Check, in continuous integration, that the tags still match the pages.
+
+On questions that need the page to be answered, this removes 24% to 29% of the search failures on our engineering knowledge base.
+
+For anyone who works on retrieval quality, the most useful lesson may be this one. The concept of Contextual Retrieval introduced by Anthropic is fruitful. We added practical software engineering to make it manageable and cost-effective.
+
+Every number on the public corpora comes with commands to reproduce it: LegalBench-RAG, FinanceBench, and the code set of Anthropic's Contextual Retrieval. The tool is duckdb-vectors, a small open-source library that runs on a laptop.
+
+The full story, in seven chapters:
+https://boringsteps.org/right-passage-wrong-document
+
+I am curious to see how you measure retrieval quality in your own RAG setup. Please give feedback.
+
+#RAG #SemanticSearch #KnowledgeManagement #AIAgents #DuckDB
