@@ -48,7 +48,7 @@ boringsteps/
 - Posts live as `documentation/<slug>.md` at the root — flat URL, no `/blog` segment.
 - A page is a **post** when it carries a `date:` frontmatter field. Do not set `layout:`.
 - A post is published only when `state: production` is in its frontmatter; without it, the page is excluded from the production build (fail-closed filter in `config.mts`).
-- A post dated in the future is built but unlisted until its day: `date:` gates the index, the Atom feed, `llms.txt` and the home redirect (`scripts/build_posts.py`), while `state:` alone gates existence. The site rebuilds daily at 00:05 UTC; `TODAY=YYYY-MM-DD make build` previews the queue as it will look that day.
+- A post dated in the future is built but unlisted until its day: `date:` gates the index, the Atom feed, `llms.txt` and the home redirect (`scripts/build_posts.py`), while `state:` alone gates existence. The site rebuilds every three hours (minute 41, UTC), because GitHub delays or drops some scheduled runs; `TODAY=YYYY-MM-DD make build` previews the queue as it will look that day.
 - **Never rename a published slug** — external links break permanently.
 - Minimum frontmatter:
 

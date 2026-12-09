@@ -165,8 +165,9 @@ TODAY=2027-01-15 make build
 ```
 
 A malformed `TODAY` stops the build rather than silently choosing a set. A
-daily GitHub Actions schedule rebuilds the site at 00:05 UTC, so a due post is
-released without a push. GitHub disables scheduled workflows in a public
+GitHub Actions schedule rebuilds the site every three hours, so a due post is
+released on its day without a push. A single nightly run was not enough:
+GitHub delays scheduled runs under load, sometimes by most of a day. GitHub disables scheduled workflows in a public
 repository after 60 days without activity, which leaves a due post unlisted
 until the next push.
 

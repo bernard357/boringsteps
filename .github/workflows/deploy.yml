@@ -4,12 +4,17 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Daily rebuild so a post dated in the future joins the index, the feed, and
-  # the home redirect on its day, without a push. A post whose date has not
-  # come is still built and served, just unlisted (see scripts/build_posts.py).
-  # Cron is UTC; 00:05 UTC is 01:05 in Paris in winter.
+  # Rebuild through the day so a post dated in the future joins the index, the
+  # feed, and the home redirect on its day, without a push. A post whose date
+  # has not come is still built and served, just unlisted (see
+  # scripts/build_posts.py).
+  # GitHub delays scheduled runs under load and drops some: a single run at
+  # 00:05 UTC started 1 to 21 hours late in December 2026, and two days had no
+  # run before mid-morning. So: every three hours, at minute 41 to stay off the
+  # crowded top of the hour and the round minutes. A rebuild on a day with no
+  # due post changes nothing. Cron is UTC; 00:41 UTC is 01:41 in Paris in winter.
   schedule:
-    - cron: '5 0 * * *'
+    - cron: '41 */3 * * *'
 
 permissions:
   contents: read
