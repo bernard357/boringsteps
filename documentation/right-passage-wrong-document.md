@@ -11,9 +11,9 @@ image_alt: A robot hangs a new tag on a clothesline of tagged pages, while a duc
 
 # Right passage, wrong document? Tagged Retrieval puts the document back
 
-![Chunks hang on a clothesline, each with a tag that names its document: Cedar, Birch, 2024, Acme. A robot brings a contextual tag written for a section, and a duck finds the right chunk by its tag.](./media/tagged-retrieval/tags-on-chunks.png)
-
 This story is ours. We lived it over several weeks, while we improved the search of [duckdb-vectors](https://github.com/bernard357/duckdb-vectors). This is the frugal search library that we [introduced earlier](/duckdb-vectors). We tell the story through the eyes of a knowledge manager, because this is the person who faces the problem first, and who has to fix it. The Cedar and Birch pages are an example to open the story. The corpus and the measurements are real.
+
+![Chunks hang on a clothesline, each with a tag that names its document: Cedar, Birch, 2024, Acme. A robot brings a contextual tag written for a section, and a duck finds the right chunk by its tag.](./media/tagged-retrieval/tags-on-chunks.png)
 
 We call the pattern Tagged Retrieval. Each chapter is one idea, its implementation, the progress it brought, and the obstacle that came next. The commands are those of `duckdb-vectors`, but the pattern is not specific to it. You can apply Tagged Retrieval with any search stack.
 
@@ -44,25 +44,25 @@ Here is the catch. The Cedar page says "Cedar" in its title. Its rollback sectio
 
 He then looks for other look-alike passages from different pages, and he finds many of them. The closeness of two vectors is measured with cosine similarity, a score where 1 means the same meaning. The median score of these pairs is 0.81, so they are very close indeed. In addition, the problem grows with the knowledge base. Ten runbooks are fine. Two hundred runbooks for forty products produce many look-alike chunks.
 
-## How progress is measured
+## How we evaluate enhancements
 
-Before the chapters, a few words on the score that we use everywhere. An agent typically receives the 20 best chunks of a search, the top 20. For each test question, we check whether a right passage is among these 20. Pass@20 is the share of questions where this is the case, on a scale from 0 to 1.
+Now, a few words on the score that we use everywhere. An agent typically receives the 20 best chunks of a search, the top 20. For each test question, we check whether a right passage is among these 20. Pass@20 is the share of questions where this is the case, on a scale from 0 to 1.
 
 For example, a Pass@20 of 0.75 means that 3 questions out of 4 get a right passage. The fourth question fails, since the agent never sees the passage that answers it. Unless stated otherwise, a gain in this story is an absolute change of Pass@20. A move from 0.632 to 0.720 is a gain of +0.088.
 
 We also count failures avoided. In the previous example, failures go from 37% of the questions to 28%. In other terms, about one failure in four is avoided. Note that we measure the search, not the quality of the answer that a model writes from it.
 
-Measures can fool their author, so the protocol was fixed before any tag was written. It is described in [How the numbers were produced](#how-the-numbers-were-produced), at the end of the page.
+Measures can fool their author, so the protocol was fixed before any tag was written. It is described in [How the numbers were produced](#how-the-numbers-were-produced), after the story itself.
 
 ## Chapter one - where a bigger model does not help
 
-The first idea is the obvious one: use a better embedding model. The default model of `duckdb-vectors` is potion, a small static model. A static model keeps one fixed vector per word, and averages the vectors of the words of a chunk. This is fast and cheap, but it ignores the order of words. Its vectors have 256 numbers, or dimensions.
+We started with the most obvious idea we could find: use a better embedding model. The default model of `duckdb-vectors` is potion, a small static model. A static model keeps one fixed vector per word, and averages the vectors of the words of a chunk. This is fast and cheap, but it ignores the order of words. Its vectors have 256 numbers, or dimensions.
 
 Our knowledge manager tries bge-small instead. This is a transformer model, which reads each word in the context of the words around it. Its vectors have 384 dimensions, and it still runs on the CPU of a laptop.
 
-There is progress. On questions that need the page to be answered, Pass@20 goes from 0.632 with potion to 0.746 with bge-small. However, one question in four still fails with the better model, and the Cedar complaint is still there.
+Do we progress here? On questions that need the page to be answered, Pass@20 goes from 0.632 with potion to 0.746 with bge-small. However, one question in four still fails with the better model, and the Cedar complaint is still there.
 
-A bigger model is better at reading a chunk. But the name of the product is not in the chunk, and no model can read what is not written. Hence the need to put the name back.
+A bigger model is better at reading a chunk. But the name of the product is not in the chunk, and no model can read what is not written. We need to focus on the data gap itself.
 
 ## Chapter two - where existing metadata becomes tags, and the keyword index carries half the gain
 
@@ -88,7 +88,7 @@ Note that the tag only changes how a chunk is found. The index stores the raw ch
 
 Vector search is not the only search in town. Next to it, `duckdb-vectors` runs a keyword index, called BM25. This is the classic search by words, which scores a chunk by the words that it shares with the question. Running both and merging their results is called hybrid search. With the option `--tag-bm25`, the tags also enter the keyword index. As a result, a question on "Cedar rollback" matches the chunk, although the chunk itself never says "Cedar".
 
-In our runs, the keyword index carried a large share of the gain. With potion on the contextual questions, tags in the embedding alone gain +0.048. With tags in both indexes, the gain is +0.088. Do not skip the keyword index.
+In our runs, the keyword index carried a large share of the gain. With potion on the contextual questions, tags in the embedding alone gain +0.048. With tags in both indexes, the gain is +0.088. Therefore, the keyword index does matter. A lot.
 
 Here is the whole pattern, from the metadata of the page to the two indexes:
 
@@ -96,7 +96,9 @@ Here is the whole pattern, from the metadata of the page to the two indexes:
 
 *Tags are projected from page metadata into both indexes; the raw chunk is stored and returned.*
 
-In any other stack, the pattern is the same. Build the text to embed from a few tag lines and the chunk. Store the raw chunk. Index the tags for keywords too. The tags are plain text, not a weight. The boost comes from the presence of the words in both indexes, and there is no parameter to tune.
+This is a quite simple pattern with 3 considerations: Build the text to embed from a few tag lines and the chunk + Store the raw chunk + Index the tags for keywords too.
+
+The tags are plain text, not a weight. The boost comes from the presence of the words in both indexes, and there is no parameter to tune.
 
 ```python
 def text_to_embed(tags, chunk):
@@ -109,9 +111,9 @@ index.add(
 )
 ```
 
-The exact call depends on the store; the separation does not.
+This is sample code, that you may have to adapt to your own use case.
 
-Then comes the first obstacle. The engineering pages carry little front matter, often a single `topic` key, so there is not much to project. In addition, not every value is worth projecting. Some tags have a single value for the whole folder. Others are carried by a few pages only. Such tags add text to every chunk and separate nothing. The tags report of `duckdb-vectors` calls them decorative. If you give it a list of reference questions, then it also says how often the questions mention the values of each tag:
+Then comes the first obstacle. The engineering pages carry little front matter, often a single `topic` key. There is not much to project in embeddings. In addition, not every value is worth projecting. Some tags have a single value for the whole folder. Others are carried by a few pages only. Such tags add text to every chunk and separate nothing. The tags report of `duckdb-vectors` calls them decorative. If you give it a list of reference questions, then it also says how often the questions mention the values of each tag:
 
 ```shell
 $ duckdb-vectors tags --tag-field "product: $.product.name" \
@@ -123,7 +125,7 @@ Which tags are worth projecting? The evidence has to be checkable by others. For
 | Corpus | Tags projected from existing metadata | Absolute gain in Pass@20 (0 to 1), hybrid search |
 | --- | --- | --- |
 | SEC filings, [FinanceBench](https://arxiv.org/abs/2311.11944) | Company, document type, period, sector | +0.127 with bge-small, nothing with potion |
-| Contracts and policies, [LegalBench-RAG](https://arxiv.org/abs/2408.10343) | Collection, document name | +0.055 with potion, +0.141 with bge-small |
+| Contracts and policies, [LegalBench-RAG](https://arxiv.org/abs/2408.10343) | Collection, document name | +0.141 with bge-small, +0.055 with potion |
 | The code set of Anthropic's Contextual Retrieval | Repository, directory, file extension | Nothing |
 
 The lesson is simple. People ask about a company and a period, and about a contract by its name. Nobody asks about code by its file extension.
@@ -137,13 +139,11 @@ $ duckdb-vectors index ./pages --recursive \
     --tag-bm25
 ```
 
-Does it help? The decision rule was written before measuring, in a public [project issue](https://github.com/bernard357/duckdb-vectors/issues/75). Such tags would become a default of `duckdb-vectors` under two conditions. First, their gain has to count on at least three of the four corpora, with at least two models, and with no loss anywhere. Second, potion has to embed them in less than 20% more time.
+Does it help? On the engineering pages, the headings alone gain +0.055 with potion and +0.056 with bge-small, on questions that need the page. On contracts, the title and the headings together gain +0.096 with potion and +0.150 with bge-small. For these tags, every measured gain is positive, and no margin of error points to a loss.
 
-On the engineering pages, the headings alone gain +0.055 with potion and +0.056 with bge-small, on questions that need the page. On contracts, the title and the headings together gain +0.096 with potion and +0.150 with bge-small. For these tags, every measured gain is positive, and no margin of error points to a loss.
+Still, the rule is not met. The code set has 162 test questions, and FinanceBench has 110. With so few questions, the margin of error is wide, and most gains could be luck.  Titles and headings are the first tags to try when a knowledge base has no other.
 
-Still, the rule is not met. The code set has 162 test questions, and FinanceBench has 110. With so few questions, the margin of error is wide, and most gains could be luck. Therefore, the default stays empty. The headings come closest, with a gain that counts on three corpora with bge-small, and on two with potion. Titles and headings are the first tags to try when a knowledge base has no other. With potion, they make the embedding 4% to 12% slower.
-
-Nobody wants to type these flags at every run. So the tags are declared once, in a manifest named `.duckdb-vectors.yaml` at the root of the knowledge base. This file is committed with the pages:
+Nobody wants to type these flags at every run. So we introduced a manifest file named `.duckdb-vectors.yaml` that is placed at the root of the knowledge base. This file is committed with the pages:
 
 ```yaml
 version: 1
@@ -158,24 +158,26 @@ tags:
 
 From then on, `duckdb-vectors index` needs no flag, and `duckdb-vectors config` says where each value comes from. A flag or an environment variable still wins over the manifest, so a container or a pipeline can override it.
 
+So it seems that the injection of tags may improve the quality of search. What we need now is a more systematic ways of working.
+
 ## Chapter three - where the benchmark, not the tags, was the problem
 
-Before deploying tags, their effect had to be measured. This needs a benchmark: a set of test questions, each with the passages that answer it. A language model wrote 500 questions from passages of the knowledge base. Then the search was scored with and without tags. The result was disappointing, with no measurable effect.
+Before deploying tags, their effect had to be measured. This needs a benchmark: a set of test questions, each with the passages that answer it. We prompt a language model to wrote 500 questions from passages of the knowledge base. Then the search was scored with and without tags. The result was disappointing, with no measurable effect.
 
 Is the idea wrong? No, the benchmark is. Each question was written by looking at one passage only. By construction, its words are in the passage, and the passage answers it alone. Nothing was lost when this passage was cut from its page, so no tag can help such a question. A benchmark built only this way concludes that tags are useless, whatever their quality.
 
-Hence the need for questions that only the page can answer. Two kinds of questions were built, before any new tag, so that nothing could be tuned to the tags:
+Hence the need for questions that go beyond raw passages of the text. Two kinds of questions were built, before any new tag, so that nothing could be tuned to the tags:
 
 - __Local questions__ are written from one passage, and are answered by it alone. They are the control group. There are 362 of them.
 - __Contextual questions__ start from two look-alike passages of different pages. A model reads the page of one of them, and writes a question that only this one answers, as a user would ask it. There are 255 of them. The Cedar complaint is a contextual question.
 
 Then, which passages are right for each question? Nobody can read 5,293 chunks for each of 617 questions. So we used pooling. Several search systems each return their top 20, and only these candidates are graded. A language model acts as a judge, and grades each pair of a question and a passage, without seeing any tag. The passages that pass are called golden.
 
-Can a model be trusted to grade? Our knowledge manager checks it by hand. He grades 176 passages himself, over 60 questions, without seeing the grades of the model. His grades agree with the model at a Cohen's kappa of 0.736. This statistic measures agreement beyond what chance would give, where 1 is perfect and 0 is pure chance. The usual bar is 0.6, so the judge can be trusted. In addition, he rates all 60 questions as realistic.
+Can a model be trusted to grade? Our knowledge manager checks it by hand. He grades 176 passages himself, over 60 questions, without seeing the grades of the model. His grades agree with the model at a [Cohen's kappa](https://en.wikipedia.org/wiki/Cohen%27s_kappa) of 0.736. This statistic measures agreement beyond what chance would give, where 1 is perfect and 0 is pure chance. The usual bar is 0.6, so the judge can be trusted. In addition, he rates all 60 questions as realistic.
 
-There is one more trap. If you tune your tags on the same questions that you use to score them, then you will fool yourself. So the questions are split once, by page, into a development set and a test set. All choices are made on the development set, and the test set is scored only once, like an exam. Finally, the decision rule is written down before scoring any test set, in a public [project issue](https://github.com/bernard357/duckdb-vectors/issues/65).
+There is one more trap. If you tune your tags on the same questions that you use to score them, then you will fool yourself. So the questions are split once, by page, into a development set and a test set. All choices are made on the development set, and the test set is scored only once, like an exam.
 
-At the time, each of these steps was a script of the repository. They are now commands of the package, one per step, so you can run the same protocol on your own pages:
+At the time, each of these steps was a script of the repository. They are now commands of the package, one per step. With `duckdb-vectors` you can run the same protocol on your own pages:
 
 ```shell
 $ duckdb-vectors generate-questions --local 200 --contextual 150
@@ -190,23 +192,29 @@ $ duckdb-vectors evaluate-retrieval --split dev \
 
 If you have a search log, then start with `duckdb-vectors import-questions` instead. Real questions say what your users want, and generated ones only fill the gap.
 
+At this stage we have a robust evaluation pipeline. Let deep dive in various ways to tag our documentation pages.
+
 ## Chapter four - where a precise classifier changes nothing
 
-The pages have no product or customer to project. So the next idea is to ask a language model to derive page tags, in other terms to classify each page.
+In absence of tags, we can delegate the creation of them to a language model. What can we expect from pages classification?
 
-A script shows the model a sample of pages and the development questions, and asks it to propose fields. Then it tags every page twice, the second time with the fields in reverse order. Where the two passes disagree, the field is dropped. Two fields survive every check, `language_or_runtime` and `framework_or_tool`. On 30 sampled values, 27 and 23 were right.
+A script shows the model a sample of pages and the development questions, and asks it to propose fields. Then it tags every page twice, the second time with the fields in reverse order. Where the two passes disagree, the field is dropped.
 
-The measure is clear, and it is not good news. The two fields change Pass@20 by -0.023 to +0.002. They add nothing on top of other tags either, although most of their values were right. This is consistent with what Anthropic reported: generic summaries of documents gave very limited gains.
+In our case two fields survive every check, `language_or_runtime` and `framework_or_tool`. On 30 sampled values, 27 and 23 were right.
+
+But the measure is clear, and it is not good news. The two fields change Pass@20 by -0.023 to +0.002. They add nothing on top of other tags either, although most of their values were right. This is consistent with [what Anthropic reported](https://www.anthropic.com/research/contextual-retrieval#introducing-contextual-retrieval): generic summaries of documents give very limited gains.
 
 As a consequence, we removed page-level classification from `duckdb-vectors` in release v261130, with its prompts and its tests. Code that brings no measurable gain is only something more to maintain.
+
+The tagging based on documentation statistics does not work. We have to look more precisely at unique characteristics of each individual chunk.
 
 ## Chapter five - where section tags match Contextual Retrieval without a model call
 
 The next idea comes from [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval), published by Anthropic in 2024. For each chunk, a model reads the whole document. Then it writes one or two sentences that situate the chunk in the document. This context is put in front of the chunk, before it is embedded and before it enters the keyword index. Anthropic reported 35% fewer failures in the top 20 with the embedding alone, and 49% with both indexes. These figures are averages over four datasets.
 
-Our knowledge manager likes the idea, but not where the model call sits. In the original setup, the model is called for each chunk, inside the indexing pipeline. In other terms, every indexing pays for thousands of model calls. The pages had just been indexed many times: with several embedding models, with and without the keyword index, and with several sets of tags. With contexts written inside the pipeline, each of these runs calls the model again. In addition, the contexts stay a by-product of the pipeline, and nobody can review them.
+Our knowledge manager likes the idea, but not where the model call sits. In the original setup, the model is called for each chunk, inside the indexing pipeline. In other terms, every indexing pays for thousands of model calls. The contexts stay a by-product of the pipeline, and nobody can review them. We want a traceable evaluation process, covering multiple ways of working: with several embedding models, with and without the keyword index, and with several sets of tags. When contexts are written inside the pipeline, each of these runs calls the model again. Far too expensive.
 
-The following diagram shows where the model call sits in each case:
+We can reduce costs by invoking the model at tagging time. The following diagram shows where the model call sits in each case:
 
 ![Contextual Retrieval calls a model for each chunk at every indexing. Section tags call a model for each section once per page edit, are kept in git, and indexing needs no model call.](./media/tagged-retrieval/model-call-placement.excalidraw.png)
 
@@ -242,7 +250,7 @@ annotation:
 
 Does moving the context out of the pipeline lose anything? This was checked directly, on the same pages and with the same models. We compared section tags read from the files with the same contexts added by code at indexing time. Both give the same results, within the margin of error. The only exception is bge-small in hybrid search, which is slightly better with section tags.
 
-One obstacle shows up before any measure. A section tag is about 50 words long. However, an embedding model reads a limited number of tokens, the pieces of words that models work with. This limit is called the window, and it is 512 tokens for both potion and bge-small, a few hundred words. Past the window, the end of a chunk is simply cut from the embedding.
+One obstacle shows up before any measure. A section tag is about 50 words long. However, an embedding model reads a limited number of tokens, the pieces of words that models work with. This limit, the model window, is 512 tokens for both potion and bge-small, meaning a few hundred words. Past the window, the end of a chunk is simply cut from the embedding.
 
 With the tag in front, 309 of the 5,293 chunks exceed the window of potion, and 253 exceed the window of bge-small. Without the tag, the counts are 121 and 93. Note that the keyword index still reads these chunks in full. We watch these chunks, and the tags report counts them again after every change of tags.
 
@@ -255,7 +263,7 @@ The next check is against the bar of Anthropic, on their own code set. We used t
 
 Take this comparison with care. Anthropic's figures are averages over four datasets, with large embedding models and Claude 3 Haiku. Ours come from the code set only, with two small models on a laptop, and Claude Haiku 4.5. The results match in size, not in detail.
 
-And on the engineering pages, at last, the complaint gets an answer. On the contextual questions, section tags gain +0.088 with potion and +0.074 with bge-small. In other terms, they avoid 24% to 29% of failures. Local questions gain less in every case, which is what a control group should show.
+And on our engineering pages, at last, the complaint gets an answer. On the contextual questions, section tags gain +0.088 with potion and +0.074 with bge-small. In other terms, they avoid 24% to 29% of failures. Local questions gain less in every case, which is what a control group should show.
 
 On the two public corpora, the gains with section tags reach +0.121 on contracts and +0.124 on SEC filings, with bge-small. We ran six tests: the two models on each of the engineering pages, LegalBench-RAG and FinanceBench. The code set is the bar above, not one of the six. Four of the six tests count as a gain.
 
@@ -263,15 +271,17 @@ The two that do not count are potion on the two public corpora. We have two cand
 
 In addition, the layers add up. On the contracts, document names and section tags together give the best result of all: +0.104 with potion and +0.183 with bge-small.
 
-There were obstacles on the way. The first large run stopped on the daily token quota of the account, the maximum volume of text that a model accepts per day. So the large corpora moved to Amazon Bedrock batch jobs. These jobs are processed later, in bulk, with their own quotas, and they cost half as much. At the time, this took a separate script to submit the jobs and to fetch their results. Now, with a `batch` section in the manifest, `annotate` submits the jobs itself, and exits with status 3 while they run. Running the same command again, by hand or from a scheduler, is the whole procedure.
+There were obstacles on the way. The first large run stopped on the daily token quota of the account, the maximum volume of text that a model accepts per day. So the large corpora moved to Amazon Bedrock batch jobs. These jobs are processed later, in bulk, with their own quotas, and they cost half as much. At the time, this took a separate script to submit the jobs and to fetch their results. Now, with a `batch` section in the manifest of `duckdb-vectors`, `annotate` submits the jobs itself, and exits with status 3 while they run. Running the same command again, by hand or from a scheduler, is the whole procedure.
 
 Some SEC filings are hundreds of pages long. For them, the model received a window of 12,000 characters around each section, instead of the whole filing. For the 252 engineering pages, the section tags cost a few dollars.
+
+At this stage, we have optimized the costs induced by bare Contextual Retrieval. Good. But we have dramatically inflated the headers of our Markdown pages. And this is a massive challenge for the maintenance of these pages.
 
 ## Chapter six - where sidecar files keep the pages clean
 
 The section tags work, and a new complaint arrives, this time from authors. They open their page and find more text written by a model than by people. On the SEC filings, 11,948 section tags add about 700,000 words of YAML to 84 pages. In git, the view of the changes made to a page, the diff, becomes noisy. Merge conflicts appear when a page and its tags change in the same week.
 
-The idea is to put the tags next to the page, in a file of their own. We named it sidematter. This is a YAML file named after the page, with `.sidematter.yaml` added, such as `cedar-runbook.md.sidematter.yaml`. The indexer reads it together with the front matter, and merges both into the metadata of the page. Tags written by scripts and models go to the sidematter file, and the page stays as people wrote it.
+The remediation mechanism is simple. We put the tags next to the pages, in files of their own. We named it sidematter. This is a YAML file named after the page, with `.sidematter.yaml` added, such as `cedar-runbook.md.sidematter.yaml`. The indexer reads it together with the front matter, and merges both into the metadata of the page. Tags written by scripts and models go to the sidematter file, and the page stays as people wrote it.
 
 For each chunk, the metadata is built in two merges, and the tags are projected from the result:
 
@@ -286,7 +296,7 @@ $ duckdb-vectors move-tags-to-sidematter --dry-run
 $ duckdb-vectors move-tags-to-sidematter
 ```
 
-To change your mind, `duckdb-vectors move-tags-to-frontmatter` moves the keys back.
+To give you complete freedom, `duckdb-vectors move-tags-to-frontmatter` moves the keys back.
 
 On the engineering knowledge base, the migration created 252 sidematter files. The chunks built from them are identical to the chunks built from the tagged front matter, metadata included.
 
@@ -294,9 +304,11 @@ There was an unexpected bonus. A PDF file has no front matter, so it could not c
 
 The obstacle is a small one: a page that moves has to take its sidematter file with it. Use `git mv` on both files. In addition, the indexer warns about any sidematter file whose page is missing.
 
+With sidematter we now have a solid hybrid platform, where original knowledge is combined with agent-managed companion files. Good. But how will we synchronize duets of files over time?
+
 ## Chapter seven - where freshness is checked automatically
 
-A few weeks later, a colleague edits the rollback section of the Cedar page, and nobody writes its tags again. The section tag now describes the old text. This cannot happen with Contextual Retrieval at indexing time, since the context is written again at every indexing. A stale tag is the price of writing tags once.
+A few weeks later, a colleague edits the rollback section of the Cedar page, and nobody writes its tags again. The section tags now describe the old text. This cannot happen with Contextual Retrieval at indexing time, since the context is written again at every indexing. A stale tag is the price of writing tags once.
 
 The model answers were cached in a work folder, but this folder is not committed. Therefore, a pipeline cannot tell which pages changed since their tags were written. Hence the need for a fingerprint stored with the tags. When `annotate` writes the tags of a page, it also writes a `crc`. This is a short checksum computed from the body of the page, which changes as soon as the text changes.
 
@@ -316,9 +328,11 @@ Run the check on every pull request that touches pages. Since it is a command of
 
 In addition, `duckdb-vectors status` lists the pages whose tags are missing or stale, next to the state of the index. It also tells what to run next. Writing the tags again stays a deliberate step. Someone runs `annotate` and commits the new tags, so they are reviewed with the change of text. Note that the `crc` covers the whole body of the page, so a typo fix marks the whole page as stale.
 
-## Epilogue - what the chapters taught
+At this stage, continuous integration can spot tags that need some refresh, and sidematter setup can be fully automated. The colleague who complained gets the rollback procedure of Cedar now. He will continue to get ir right throughout future modifications of the documentation pages.
 
-The colleague who complained gets the rollback procedure of Cedar now. Looking back at the chapters, our knowledge manager keeps the following order, from the cheapest layer to the most expensive one:
+## Epilogue - Reflections on knowledge management
+
+ Looking back at this story, knowledge management efforts on RAG can be layered from the cheapest effort to the largest one:
 
 1. Look at the passages that come back, and check whether they come from the wrong document.
 2. Project the title, the headings, and the metadata that people name in their questions. Put them in both the embedding and the keyword index. It costs nothing.
@@ -335,23 +349,18 @@ The order matters more than any single step. Here is what the chapters taught, i
 - __The model call can leave the indexing path.__ Section tags are written once per page edit, and they keep the gain of Contextual Retrieval. After that, every indexing needs no model, whatever the embedding model or the chunk size. On the other hand, a tag can be precise and consistent, and still useless. We do not recommend page tags derived by a model.
 - __Machine text belongs next to the pages, and what is written once can go stale.__ A sidematter file keeps the pages as people wrote them, and what people write always wins. A fingerprint stored with the tags makes the freshness check free, so `annotate --check` can run on every pull request.
 
-This knowledge manager is me, on the pages my team runs. The measurements are mine.
+PLease consider that grounding here is limited to engineering direction. Look cautiously at our results:
 
-There are also limits to these results:
-
-- The engineering pages are private, and their questions were generated by a model. A person audited 60 of these questions, and 176 golden passages over the same 60 questions.
+- Our documentation pages are private, and their questions were generated by a model. A person audited 60 of these questions, and 176 golden passages over the same 60 questions.
 - FinanceBench has 110 test questions only, so its margin of error is wide.
 - We report two small embedding models, one prompt and one model for section tags.
 - We did not test the reranking step of Anthropic, which brought their reduction of failures to 67%.
 - A section tag is shared by all chunks of its section. We did not measure the difference with a context written for each chunk.
-- A third embedding model of the runs reads only 128 tokens of a chunk, and missed the end of most chunks. Its results are left out.
 - An embedding model cuts every chunk past its window. The tags in front are always read, but the end of a long chunk is not.
-- A 50-word tag made bge-small 31% slower to embed, from 69 to 91 ms per chunk.
-- The thresholds of the tags report are provisional.
 
 Should you delegate the context to a model at indexing time? This remains the simplest option when you index a pile of documents once, and never touch them again. For a knowledge base that lives in git and changes every week, we recommend writing tags once, next to the pages, under the control of the people who manage it.
 
-## Where this fits
+## You do have the choice
 
 Tagged Retrieval is one option among several. The table places it next to the usual alternatives. A hard filter keeps only the chunks whose metadata matches the question. Reranking runs a second model, a cross-encoder, which reads the question and each candidate together to reorder them. Parent-document retrieval finds a chunk, then gives the agent the larger section or page around it.
 
@@ -362,26 +371,6 @@ Tagged Retrieval is one option among several. The table places it next to the us
 | Parent-document retrieval | Returns the page or section around the chunk | More tokens in the prompt | The answer needs context beyond the chunk |
 | Contextual Retrieval at indexing time | Adds a model-written context to each chunk | A model call per chunk at every indexing | The corpus is indexed once and rarely changes |
 | Tagged Retrieval | Puts the document's own facts in front of the chunk | A few tags written once, no model at query time | The knowledge base lives in git and changes often |
-
-## How the numbers were produced
-
-This section is for readers who want to check the method. The protocol was fixed before any tag was written, so nothing could be tuned to it.
-
-- __Corpora.__ The engineering pages (252 pages, 5,293 chunks), LegalBench-RAG and FinanceBench. The code set of Anthropic is a separate bar, not one of the six tests.
-- __Questions.__ 362 local questions, written from one passage. 255 contextual questions, written for one of two look-alike passages from different pages. The pages are split once, by page, into development (199 questions) and test (418 questions).
-- __Golden passages.__ Several search systems each return their top 20. A model grades each pair of a question and a passage, without seeing a tag or a context. A passage graded 1 or more is golden.
-- __Human audit.__ A person grades 176 passages over 60 questions, without seeing the grades of the model, and rates all 60 questions as realistic. The grades agree with the model at a Cohen's kappa of 0.736.
-- __Scores.__ Pass@20 on the test split, in hybrid search, with two embedding models: potion, a static model, and bge-small, a transformer. Both read up to 512 tokens of each chunk.
-- __When a gain counts.__ We resample the test questions many times, to see how much the gain varies by chance. This gives a 95% paired bootstrap interval. A gain counts when this interval excludes zero. In addition, when you run many tests, some look good by luck alone. A Holm correction raises the bar to account for the number of registered tests, and the gain has to survive it as well.
-- __Decision rules.__ Written in public issues 65 and 75, before any test split was scored.
-
-## Reproduce the story
-
-Every number on the public corpora can be checked. The procedure [Reproduce the tagged retrieval benchmark](https://bernard357.github.io/duckdb-vectors/reproduce-tagged-retrieval-procedure) gives the commands and the expected output for each of them. Anthropic's code set and LegalBench-RAG run on a laptop at no model cost, from the section tags that we publish. FinanceBench needs section tags that you write yourself, for about $26 in batch.
-
-The numbers come from release v261119, with section tags in the front matter. The procedure is pinned to v261127. This is the first release that writes section tags to sidematter files, and it builds the same chunks. Later releases ship the same steps as commands, as this story shows.
-
-Chapter four is the exception. Page-level classification was removed in v261130, so its measurement is historical and cannot be run again with the current release. In addition, the engineering pages are private, so their figures cannot be checked by anyone else. The method can, on your own pages.
 
 ## Further reading
 
