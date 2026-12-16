@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <style>
+      .ink { stroke: #23262b; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+      .tag { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 21px; fill: #23262b; text-anchor: middle; }
+      .line { fill: #c3cad3; }
+    </style>
+  </defs>
+
+  <!-- sky -->
+  <rect width="1200" height="630" fill="#9ad8f2"/>
+
+  <!-- sun -->
+  <g class="ink" fill="none">
+    <line x1="640" y1="8" x2="640" y2="22"/>
+    <line x1="585" y1="36" x2="595" y2="46"/>
+    <line x1="695" y1="36" x2="685" y2="46"/>
+    <line x1="565" y1="91" x2="579" y2="91"/>
+    <line x1="715" y1="91" x2="701" y2="91"/>
+  </g>
+  <circle cx="640" cy="91" r="44" fill="#ffd84a" class="ink"/>
+  <path d="M622,68 Q632,60 644,62" fill="none" stroke="#fff3b0" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- clouds and birds -->
+  <path class="ink" fill="#ffffff" d="M790,110 Q788,88 812,88 Q822,68 850,74 Q870,60 892,78 Q918,80 916,100 Q928,112 910,112 Z"/>
+  <path class="ink" fill="#ffffff" d="M330,90 Q328,70 350,70 Q358,52 384,57 Q402,45 422,61 Q446,63 444,81 Q455,92 438,92 Z"/>
+  <path d="M500,150 q8,-8 16,0 q8,-8 16,0" fill="none" stroke="#23262b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M740,170 q7,-7 14,0 q7,-7 14,0" fill="none" stroke="#23262b" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- back hill -->
+  <path class="ink" fill="#a5d86f" d="M-10,380 Q300,330 600,370 T1210,360 L1210,640 L-10,640 Z"/>
+
+  <!-- factory: chimneys with smoke, sawtooth roof, brick wall, open bay -->
+  <rect x="56" y="70" width="36" height="130" fill="#c9433a" class="ink"/>
+  <rect x="116" y="96" width="30" height="104" fill="#c9433a" class="ink"/>
+  <circle cx="98" cy="54" r="12" fill="#ffffff" class="ink" stroke-width="3"/>
+  <circle cx="122" cy="30" r="16" fill="#ffffff" class="ink" stroke-width="3"/>
+  <circle cx="156" cy="76" r="11" fill="#ffffff" class="ink" stroke-width="3"/>
+  <path class="ink" fill="#aeb8c3" d="M20,196 L20,130 L125,196 Z"/><path d="M26,188 L26,144 L50,160 L50,188 Z" fill="#9ad8f2" stroke="#23262b" stroke-width="2"/><path class="ink" fill="#aeb8c3" d="M125,196 L125,130 L230,196 Z"/><path d="M131,188 L131,144 L155,160 L155,188 Z" fill="#9ad8f2" stroke="#23262b" stroke-width="2"/><path class="ink" fill="#aeb8c3" d="M230,196 L230,130 L335,196 Z"/><path d="M236,188 L236,144 L260,160 L260,188 Z" fill="#9ad8f2" stroke="#23262b" stroke-width="2"/><path class="ink" fill="#aeb8c3" d="M335,196 L335,130 L440,196 Z"/><path d="M341,188 L341,144 L365,160 L365,188 Z" fill="#9ad8f2" stroke="#23262b" stroke-width="2"/>
+  <rect x="20" y="196" width="420" height="258" fill="#e4553f" class="ink"/>
+  <g stroke="#c9433a" stroke-width="3">
+    <line x1="24" y1="236" x2="146" y2="236"/><line x1="24" y1="276" x2="146" y2="276"/>
+    <line x1="24" y1="316" x2="146" y2="316"/><line x1="24" y1="356" x2="146" y2="356"/>
+    <line x1="24" y1="396" x2="146" y2="396"/><line x1="24" y1="436" x2="146" y2="436"/>
+    <line x1="24" y1="216" x2="436" y2="216"/>
+  </g>
+  <rect x="40" y="250" width="80" height="70" rx="6" fill="#f7f8fa" class="ink" stroke-width="3"/>
+  <path d="M80,252 L80,318 M42,285 L118,285" stroke="#23262b" stroke-width="3"/>
+  <!-- the bay, open on the workshop -->
+  <rect x="160" y="236" width="268" height="218" rx="6" fill="#59626e" class="ink"/>
+  <rect x="160" y="236" width="268" height="22" fill="#f2b234" class="ink" stroke-width="3"/>
+  <g stroke="#23262b" stroke-width="3">
+    <line x1="186" y1="236" x2="172" y2="258"/><line x1="226" y1="236" x2="212" y2="258"/>
+    <line x1="266" y1="236" x2="252" y2="258"/><line x1="306" y1="236" x2="292" y2="258"/>
+    <line x1="346" y1="236" x2="332" y2="258"/><line x1="386" y1="236" x2="372" y2="258"/>
+    <line x1="426" y1="236" x2="412" y2="258"/>
+  </g>
+
+  <!-- robot in the bay, reading spec.md -->
+  <g transform="translate(236,452) scale(0.72) translate(-196,-574)">
+    <rect x="166" y="520" width="20" height="40" class="ink" fill="#aeb8c3"/>
+    <rect x="206" y="520" width="20" height="40" class="ink" fill="#aeb8c3"/>
+    <ellipse cx="172" cy="564" rx="22" ry="10" class="ink" fill="#8d98a4"/>
+    <ellipse cx="220" cy="564" rx="22" ry="10" class="ink" fill="#8d98a4"/>
+    <path d="M156,452 L130,505" stroke="#23262b" stroke-width="20" stroke-linecap="round"/>
+    <path d="M156,452 L130,505" stroke="#c9d1da" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="128" cy="510" r="11" class="ink" fill="#aeb8c3"/>
+    <rect x="150" y="430" width="92" height="96" rx="16" class="ink" fill="#c9d1da"/>
+    <circle cx="196" cy="468" r="10" class="ink" fill="#3cc2d6" stroke-width="3"/>
+    <rect x="172" y="494" width="48" height="10" rx="5" fill="#9aa5b1"/>
+    <path d="M236,452 L300,404" stroke="#23262b" stroke-width="20" stroke-linecap="round"/>
+    <path d="M236,452 L300,404" stroke="#c9d1da" stroke-width="12" stroke-linecap="round"/>
+    <line x1="196" y1="350" x2="196" y2="326" stroke="#23262b" stroke-width="4"/>
+    <circle cx="196" cy="320" r="9" class="ink" fill="#e05a47" stroke-width="3"/>
+    <rect x="144" y="350" width="104" height="80" rx="20" class="ink" fill="#c9d1da"/>
+    <circle cx="174" cy="384" r="14" class="ink" fill="#ffffff" stroke-width="3"/>
+    <circle cx="218" cy="384" r="14" class="ink" fill="#ffffff" stroke-width="3"/>
+    <circle cx="180" cy="388" r="6" fill="#23262b"/>
+    <circle cx="224" cy="388" r="6" fill="#23262b"/>
+    <ellipse cx="160" cy="408" rx="8" ry="5" fill="#f4a3b4"/>
+    <ellipse cx="232" cy="408" rx="8" ry="5" fill="#f4a3b4"/>
+    <path d="M186,412 Q196,418 206,412" fill="none" stroke="#23262b" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- spec.md in the robot's hand -->
+  <g transform="translate(300,330) rotate(10)">
+    <rect x="-38" y="-48" width="76" height="96" rx="6" fill="#ffffff" class="ink" stroke-width="3"/>
+    <text x="0" y="-26" class="tag" style="font-size:14px">spec.md</text>
+    <rect x="-26" y="-14" width="52" height="6" rx="3" class="line"/>
+    <rect x="-26" y="0" width="42" height="6" rx="3" class="line"/>
+    <rect x="-26" y="14" width="50" height="6" rx="3" class="line"/>
+    <rect x="-26" y="28" width="36" height="6" rx="3" class="line"/>
+  </g>
+  <circle cx="285" cy="371" r="9" class="ink" fill="#aeb8c3" stroke-width="3"/>
+
+  <!-- warehouse: gabled roof, wall, open door with rolled-up shutter, stock inside -->
+  <polygon class="ink" fill="#3b82c4" points="1050,138 1214,224 886,224"/>
+  <rect x="900" y="220" width="310" height="234" fill="#f2b234" class="ink"/>
+  <g stroke="#d99a22" stroke-width="3">
+    <line x1="904" y1="250" x2="1206" y2="250"/><line x1="904" y1="280" x2="938" y2="280"/>
+    <line x1="1168" y1="280" x2="1206" y2="280"/><line x1="904" y1="320" x2="938" y2="320"/>
+    <line x1="1168" y1="320" x2="1206" y2="320"/><line x1="904" y1="360" x2="938" y2="360"/>
+    <line x1="1168" y1="360" x2="1206" y2="360"/><line x1="904" y1="400" x2="938" y2="400"/>
+    <line x1="1168" y1="400" x2="1206" y2="400"/>
+  </g>
+  <rect x="944" y="266" width="220" height="188" rx="4" fill="#59626e" class="ink"/>
+  <!-- stock already in the warehouse -->
+  <rect x="1076" y="398" width="50" height="50" rx="6" fill="#f4a93b" class="ink" stroke-width="3"/>
+  <rect x="1126" y="398" width="34" height="50" rx="6" fill="#ee7f93" class="ink" stroke-width="3"/>
+  <rect x="1090" y="348" width="50" height="50" rx="6" fill="#ee7f93" class="ink" stroke-width="3"/>
+  <!-- shutter rolled up -->
+  <rect x="938" y="262" width="232" height="26" rx="6" fill="#c3cad3" class="ink" stroke-width="3"/>
+  <line x1="942" y1="275" x2="1166" y2="275" stroke="#23262b" stroke-width="2"/>
+  <!-- sign -->
+  <rect x="990" y="176" width="120" height="36" rx="8" fill="#f7f8fa" class="ink" stroke-width="3"/>
+  <text x="1050" y="201" class="tag" style="font-size:20px">release</text>
+
+  <!-- front ground -->
+  <path class="ink" fill="#6cc04a" d="M-10,456 Q300,446 600,458 T1210,452 L1210,640 L-10,640 Z"/>
+
+  <!-- conveyor from the factory bay to the warehouse door -->
+  <rect x="450" y="420" width="10" height="34" fill="#6b7480" class="ink" stroke-width="3"/><rect x="590" y="420" width="10" height="34" fill="#6b7480" class="ink" stroke-width="3"/><rect x="820" y="420" width="10" height="34" fill="#6b7480" class="ink" stroke-width="3"/><rect x="930" y="420" width="10" height="34" fill="#6b7480" class="ink" stroke-width="3"/>
+  <rect x="384" y="400" width="584" height="22" rx="11" fill="#4a5260" class="ink"/>
+  <circle cx="398" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="424" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="450" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="476" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="502" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="528" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="554" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="580" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="606" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="632" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="658" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="684" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="710" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="736" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="762" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="788" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="814" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="840" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="866" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="892" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="918" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/><circle cx="944" cy="411" r="5" fill="#9aa5b1" stroke="#23262b" stroke-width="2"/>
+
+  <!-- CI inspection arch over the belt -->
+  <rect x="650" y="300" width="14" height="104" fill="#9aa5b1" class="ink" stroke-width="3"/>
+  <rect x="752" y="300" width="14" height="104" fill="#9aa5b1" class="ink" stroke-width="3"/>
+  <rect x="638" y="284" width="140" height="30" rx="8" fill="#f7f8fa" class="ink"/>
+  <text x="708" y="306" class="tag" style="font-size:20px">CI</text>
+  <circle cx="660" cy="324" r="6" fill="#6cc04a" stroke="#23262b" stroke-width="2"/>
+  <circle cx="756" cy="324" r="6" fill="#6cc04a" stroke="#23262b" stroke-width="2"/>
+
+  <!-- blocks moving on the belt -->
+  <rect x="400" y="342" width="58" height="58" rx="8" fill="#f4a93b" class="ink" stroke-width="3"/><text x="429.0" y="377.0" class="tag" style="font-size:16px">code</text>
+  <path d="M394,358 l-18,0 M390,370 l-24,0 M394,382 l-16,0" stroke="#23262b" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <rect x="474" y="342" width="58" height="58" rx="8" fill="#ee7f93" class="ink" stroke-width="3"/><text x="503.0" y="377.0" class="tag" style="font-size:16px">test</text>
+  <rect x="680" y="342" width="58" height="58" rx="8" fill="#f4a93b" class="ink" stroke-width="3"/><text x="709.0" y="377.0" class="tag" style="font-size:16px">code</text>
+  <rect x="830" y="342" width="58" height="58" rx="8" fill="#ee7f93" class="ink" stroke-width="3"/><text x="859.0" y="377.0" class="tag" style="font-size:16px">test</text>
+  <path d="M824,358 l-18,0 M820,370 l-24,0 M824,382 l-16,0" stroke="#23262b" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <rect x="906" y="342" width="58" height="58" rx="8" fill="#f4a93b" class="ink" stroke-width="3"/><text x="935.0" y="377.0" class="tag" style="font-size:16px">code</text>
+  <!-- the block under the arch passes its check -->
+  <path d="M694,330 L704,340 L724,318" fill="none" stroke="#1f7a45" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- reject bin, with a block that failed its check -->
+  <g transform="translate(-90,0)">
+  <rect x="770" y="540" width="96" height="62" rx="8" fill="#c98b4f" class="ink"/>
+  <line x1="776" y1="560" x2="860" y2="560" stroke="#23262b" stroke-width="3"/>
+  <g transform="translate(818,520) rotate(-14)">
+    <rect x="-27" y="-27" width="54" height="54" rx="8" fill="#ee7f93" class="ink" stroke-width="3"/>
+    <path d="M-12,-12 L12,12 M12,-12 L-12,12" stroke="#e05a47" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  </g>
+
+  <!-- Given / When / Then board on an easel -->
+  <g transform="translate(-97,0)">
+    <path d="M500,610 L524,470 M612,610 L588,470" stroke="#23262b" stroke-width="12" stroke-linecap="round"/>
+    <path d="M500,610 L524,470 M612,610 L588,470" stroke="#9b6a3c" stroke-width="6" stroke-linecap="round"/>
+    <rect x="478" y="456" width="156" height="128" rx="10" fill="#ffffff" class="ink"/>
+    <rect x="498" y="474" width="22" height="22" rx="4" fill="#ffffff" class="ink" stroke-width="3"/>
+    <path d="M501,485 L508,493 L520,474" fill="none" stroke="#1f7a45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="530" y="493" class="tag" style="font-size:18px; text-anchor:start">Given</text>
+    <rect x="498" y="508" width="22" height="22" rx="4" fill="#ffffff" class="ink" stroke-width="3"/>
+    <path d="M501,519 L508,527 L520,508" fill="none" stroke="#1f7a45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="530" y="527" class="tag" style="font-size:18px; text-anchor:start">When</text>
+    <rect x="498" y="542" width="22" height="22" rx="4" fill="#ffffff" class="ink" stroke-width="3"/>
+    <path d="M501,553 L508,561 L520,542" fill="none" stroke="#1f7a45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="530" y="561" class="tag" style="font-size:18px; text-anchor:start">Then</text>
+  </g>
+
+  <!-- the person who checks every block -->
+  <g transform="translate(-97,0)">
+    <ellipse cx="682" cy="606" rx="19" ry="8" class="ink" fill="#5a3b26"/>
+    <ellipse cx="718" cy="606" rx="19" ry="8" class="ink" fill="#5a3b26"/>
+    <rect x="672" y="534" width="20" height="68" class="ink" fill="#3b5a8c"/>
+    <rect x="702" y="534" width="20" height="68" class="ink" fill="#3b5a8c"/>
+    <!-- arm pointing at the board -->
+    <path d="M668,474 L638,512" stroke="#23262b" stroke-width="20" stroke-linecap="round"/>
+    <path d="M668,474 L638,512" stroke="#f2c6a0" stroke-width="12" stroke-linecap="round"/>
+    <rect x="688" y="430" width="18" height="22" class="ink" fill="#f2c6a0"/>
+    <rect x="660" y="446" width="74" height="94" rx="16" class="ink" fill="#55bcc8"/>
+    <path d="M684,448 L697,464 L710,448" fill="none" stroke="#23262b" stroke-width="3" stroke-linejoin="round"/>
+    <!-- round cartoon head: ears, face, hair, big eyes looking up at the arch, smile -->
+    <circle cx="657" cy="402" r="9" class="ink" fill="#f2c6a0" stroke-width="3"/>
+    <circle cx="737" cy="402" r="9" class="ink" fill="#f2c6a0" stroke-width="3"/>
+    <circle cx="697" cy="398" r="40" class="ink" fill="#f2c6a0"/>
+    <path class="ink" fill="#5a3b26" d="M657,402 Q650,354 697,356 Q744,354 737,402 Q732,380 716,374 Q704,386 686,378 Q668,382 657,402 Z"/>
+    <path class="ink" fill="#5a3b26" stroke-width="3" d="M690,358 Q694,340 712,342 Q700,348 704,358 Z"/>
+    <circle cx="683" cy="398" r="11" class="ink" fill="#ffffff" stroke-width="3"/>
+    <circle cx="711" cy="398" r="11" class="ink" fill="#ffffff" stroke-width="3"/>
+    <circle cx="686" cy="395" r="5" fill="#23262b"/>
+    <circle cx="714" cy="395" r="5" fill="#23262b"/>
+    <ellipse cx="671" cy="418" rx="7" ry="4.5" fill="#f4a3b4"/>
+    <ellipse cx="723" cy="418" rx="7" ry="4.5" fill="#f4a3b4"/>
+    <path d="M685,417 Q697,429 709,417" fill="none" stroke="#23262b" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- arm raised toward the arch -->
+    <path d="M728,468 L756,432" stroke="#23262b" stroke-width="20" stroke-linecap="round"/>
+    <path d="M728,468 L756,432" stroke="#f2c6a0" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="636" cy="516" r="10" class="ink" fill="#f2c6a0" stroke-width="3"/>
+    <circle cx="759" cy="428" r="10" class="ink" fill="#f2c6a0" stroke-width="3"/>
+  </g>
+
+  <!-- flowers -->
+  <g class="ink" stroke-width="3">
+    <line x1="60" y1="560" x2="60" y2="590"/><circle cx="60" cy="555" r="8" fill="#ffffff"/>
+    <line x1="250" y1="575" x2="250" y2="605"/><circle cx="250" cy="570" r="8" fill="#ffd84a"/>
+    <line x1="320" y1="545" x2="320" y2="575"/><circle cx="320" cy="540" r="8" fill="#ee7f93"/>
+    <line x1="1000" y1="580" x2="1000" y2="610"/><circle cx="1000" cy="575" r="8" fill="#ffffff"/>
+    <line x1="1130" y1="545" x2="1130" y2="577"/><circle cx="1130" cy="540" r="8" fill="#ffd84a"/>
+  </g>
+</svg>
