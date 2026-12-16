@@ -48,7 +48,7 @@ boringsteps/
 - Posts live as `documentation/<slug>.md` at the root — flat URL, no `/blog` segment.
 - A page is a **post** when it carries a `date:` frontmatter field. Do not set `layout:`.
 - A post is published only when `state: production` is in its frontmatter; without it, the page is excluded from the production build (fail-closed filter in `config.mts`).
-- A post dated in the future is built but unlisted until its day: `date:` gates the index, the Atom feed, `llms.txt` and the home redirect (`scripts/build_posts.py`), while `state:` alone gates existence. The site rebuilds every three hours (minute 41, UTC), because GitHub delays or drops some scheduled runs; `TODAY=YYYY-MM-DD make build` previews the queue as it will look that day.
+- A post dated in the future is built but unlisted until its day: `date:` gates the index, the Atom feed, `llms.txt` and the home redirect (`scripts/build_posts.py`), while `state:` alone gates existence. Due posts are released every day at 06:07 Paris time by an external trigger (see "Daily release trigger" below), with a GitHub cron every three hours as a backup; `TODAY=YYYY-MM-DD make build` previews the queue as it will look that day.
 - **Never rename a published slug** — external links break permanently.
 - Minimum frontmatter:
 
@@ -78,6 +78,14 @@ state: production
 
 The serverless comments system lives in `comments/`. It uses Amazon Cognito (GitHub, LinkedIn, Amazon, Facebook, Google), API Gateway + Lambda + DynamoDB, and a `PageComments.vue` Vue component in the `doc-after` slot on posts only. The Lambda handlers (`comments/src/`) are Python 3.12; run tests with `make comments-test`. SAM build and deploy through `make comments-build` / `make comments-deploy`.
 
+## Daily release trigger
+
+GitHub delays and drops scheduled runs, so the job `boringsteps daily release` at cron-job.org starts `.github/workflows/deploy.yml` every day at 06:07 in the `Europe/Paris` time zone, always after midnight UTC. It sends `POST /repos/bernard357/boringsteps/actions/workflows/deploy.yml/dispatches` with body `{"ref":"main"}`, which fires the `workflow_dispatch` trigger. The cron `41 */3 * * *` in the workflow stays as a backup.
+
+- **Token**: fine-grained personal access token `cron-job.org deploy trigger for boringsteps`, limited to this repository with the single permission Actions: Read and write. It expires on YYYY-MM-DD; a calendar reminder fires one month before. To renew it, generate a new token with the same settings and replace the `Authorization` header of the job.
+- **A release is late**: read the job history at cron-job.org first (a success is HTTP 204, saved responses keep GitHub's error for 2 days), then `gh run list --workflow deploy.yml -L 10`.
+- **Workflow disabled**: GitHub disables scheduled workflows after 60 days without repository activity and then refuses dispatches too. cron-job.org emails on the failure; run `gh workflow enable deploy.yml`.
+
 ## House conventions
 
 - **Invoke Python scripts directly** — `python3 scripts/build_posts.py`, or `uv run` for scripts with their own dependencies. Never activate a venv.
@@ -86,5 +94,9 @@ The serverless comments system lives in `comments/`. It uses Amazon Cognito (Git
 - **`tmp/`** — scratch files and experiments; never committed, never referenced from content.
 - **`fixtures/`** — passive data only: ai-score baselines and cloudformation templates; no code.
 - **Skills in `skills/`** are outside the VitePress source so they are never published as pages.
+- **Tickets**: the ticket provider is GitHub; file and track work as GitHub issues in this repository (`gh issue`).
 - **Git**: never auto-commit or auto-stage; stage specific files only; push to `main` triggers the GitHub Pages deploy. Always load the `write-git-commit` skill before committing.
+- Never edit `CHANGES.md` during feature work: it is written at release time
+  only, with the `release-github-version` skill, from the commit history. Put
+  what a user must know (upgrade steps, breaking changes) in the commit body.
 
