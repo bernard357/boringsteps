@@ -1,15 +1,15 @@
 ---
 state: production
-title: "Specs constrain generation; they don't verify it."
+title: "Who checks the agents that agents build?"
 date: 2026-12-16
 tags: [agentic, gherkin, bdd, testing, spec-driven-development, continuous-integration]
-excerpt: "Spec-driven development tells agents what to build. When agents also write the tests, the CI gate comes from the same specs it is supposed to check. A release gate needs the same independence as a security control, and Gherkin, a niche technology for twenty years, is the right shape for it."
+excerpt: "Coding agents now build agentic systems from specs, and write the tests that gate them. A release gate needs the same independence as a security control: a behavioural contract, owned by humans and run in CI. Gherkin, a niche technology for twenty years, is the right shape for it."
 eyebrow: Behavior-Driven Development (BDD)
 image: /social/specs-constrain-generation.png
 image_alt: In a factory, a coding agent robot reads spec.md and builds small puppet robots. A conveyor moves them to a release warehouse, and a person with a Given, When, Then board checks the behaviour of every puppet at a CI arch on the way
 ---
 
-# Specs constrain generation; they don't verify it.
+# Who checks the agents that agents build?
 
 ![In a factory, a coding agent robot reads spec.md and builds small puppet robots, the agents it generates. A conveyor moves them continuously to a release warehouse. Between the two, a person with a Given, When, Then board checks the behaviour of every puppet at a CI arch, and a puppet that failed its check sits sad in a reject bin.](./media/gherkin/factory-ci.png)
 
