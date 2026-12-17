@@ -1,0 +1,22 @@
+Who checks the agents that agents build?
+
+Coding agents now build agentic systems from specs. Then they write the tests too, from the same specs, and CI turns green. So, who decided what the gate checks? If the answer is "the agent, from the spec", then the release gate is no longer under human control.
+
+Safety engineers call this a common-cause failure. If the spec is ambiguous about a refund that needs confirmation, then the code and the tests agree on the same wrong reading. A platform leader put it plainly to me: behavioural tests can prevent disasters before they reach production.
+
+Security solved this long ago: a control sits outside the system it controls. Release gates for agents need the same independence:
+
+→ Behavioural control in pre-production, enforced by CI, with pass rates over repeated runs.
+→ A narrow contract, owned and curated by humans, that the coding agent cannot edit.
+→ Independent of the agent harness and of your spec-driven method.
+
+Gherkin fits this role. It stayed a niche expertise for twenty years. Agents, whose behaviour varies from one generation to the next, are the kind of software it was waiting for.
+
+For Python agents, pytest-agent-bdd extends pytest-bdd to tool calls, budgets and pass rates. It is open source and still young. Try it on one critical journey, and tell me where it falls short.
+
+The full post:
+https://boringsteps.org/specs-constrain-generation
+
+How do you gate the behaviour of your agents before production?
+
+#AIAgents #AgenticAI #BDD #Gherkin #SpecDrivenDevelopment #ContinuousIntegration #Python
