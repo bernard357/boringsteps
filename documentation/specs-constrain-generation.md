@@ -1,17 +1,17 @@
 ---
-state: draft
+state: production
 title: "Specs constrain generation; they don't verify it."
-date: 2026-12-17
+date: 2026-12-16
 tags: [agentic, gherkin, bdd, testing, spec-driven-development, continuous-integration]
 excerpt: "Spec-driven development tells agents what to build. When agents also write the tests, the CI gate comes from the same specs it is supposed to check. A release gate needs the same independence as a security control, and Gherkin, a niche technology for twenty years, is the right shape for it."
 eyebrow: Behavior-Driven Development (BDD)
 image: /social/specs-constrain-generation.png
-image_alt: In a factory, a robot reads spec.md and produces code and test blocks. A conveyor moves them to a release warehouse, and a person with a Given, When, Then board checks every block at a CI arch on the way
+image_alt: In a factory, a coding agent robot reads spec.md and builds small puppet robots. A conveyor moves them to a release warehouse, and a person with a Given, When, Then board checks the behaviour of every puppet at a CI arch on the way
 ---
 
 # Specs constrain generation; they don't verify it.
 
-![In a factory, a robot reads spec.md and produces code and test blocks. A conveyor moves them continuously to a release warehouse. Between the two, a person with a Given, When, Then board checks every block at a CI arch, and a block that failed its check lies crossed out in a reject bin.](./media/gherkin/factory-ci.png)
+![In a factory, a coding agent robot reads spec.md and builds small puppet robots, the agents it generates. A conveyor moves them continuously to a release warehouse. Between the two, a person with a Given, When, Then board checks the behaviour of every puppet at a CI arch, and a puppet that failed its check sits sad in a reject bin.](./media/gherkin/factory-ci.png)
 
 Spec-driven development has become the default way to steer coding agents. You write a spec, a plan and a list of tasks in Markdown, you add constraints and skills, and a frontier model does the rest. The results are good enough that many teams now believe their specs cover the full spectrum of requirements.
 

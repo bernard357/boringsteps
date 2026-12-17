@@ -104,9 +104,54 @@
   </g>
   <rect x="944" y="266" width="220" height="188" rx="4" fill="#59626e" class="ink"/>
   <!-- stock already in the warehouse -->
-  <rect x="1076" y="398" width="50" height="50" rx="6" fill="#f4a93b" class="ink" stroke-width="3"/>
-  <rect x="1126" y="398" width="34" height="50" rx="6" fill="#ee7f93" class="ink" stroke-width="3"/>
-  <rect x="1090" y="348" width="50" height="50" rx="6" fill="#ee7f93" class="ink" stroke-width="3"/>
+  <g>
+    <rect x="1029" y="438" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="1044" y="438" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <path d="M1026,422 L1016,408 M1054,422 L1064,408" stroke="#23262b" stroke-width="9" stroke-linecap="round"/>
+    <path d="M1026,422 L1016,408 M1054,422 L1064,408" stroke="#c9d1da" stroke-width="4" stroke-linecap="round"/>
+    <rect x="1025" y="414" width="30" height="25" rx="6" fill="#a08ad6" stroke="#23262b" stroke-width="3"/>
+    <rect x="1025" y="390" width="30" height="24" rx="8" fill="#c9d1da" stroke="#23262b" stroke-width="3"/>
+    <circle cx="1034" cy="400" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="1046" cy="400" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="1035" cy="400" r="2.2" fill="#23262b"/>
+    <circle cx="1047" cy="400" r="2.2" fill="#23262b"/>
+    <path d="M1034,407 Q1040,413 1046,407" fill="none" stroke="#23262b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M1016,408 L1016,376 M1064,408 L1064,376 M1040,390 L1040,376" stroke="#23262b" stroke-width="1.5"/>
+    <rect x="1010" y="372" width="60" height="7" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="1036" y="364" width="8" height="20" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+  </g>
+  <g>
+    <rect x="1083" y="438" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="1098" y="438" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <path d="M1080,422 L1070,408 M1108,422 L1118,408" stroke="#23262b" stroke-width="9" stroke-linecap="round"/>
+    <path d="M1080,422 L1070,408 M1108,422 L1118,408" stroke="#c9d1da" stroke-width="4" stroke-linecap="round"/>
+    <rect x="1079" y="414" width="30" height="25" rx="6" fill="#f4a93b" stroke="#23262b" stroke-width="3"/>
+    <rect x="1079" y="390" width="30" height="24" rx="8" fill="#c9d1da" stroke="#23262b" stroke-width="3"/>
+    <circle cx="1088" cy="400" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="1100" cy="400" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="1089" cy="400" r="2.2" fill="#23262b"/>
+    <circle cx="1101" cy="400" r="2.2" fill="#23262b"/>
+    <path d="M1088,407 Q1094,413 1100,407" fill="none" stroke="#23262b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M1070,408 L1070,376 M1118,408 L1118,376 M1094,390 L1094,376" stroke="#23262b" stroke-width="1.5"/>
+    <rect x="1064" y="372" width="60" height="7" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="1090" y="364" width="8" height="20" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+  </g>
+  <g>
+    <rect x="1129" y="438" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="1144" y="438" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <path d="M1126,422 L1116,408 M1154,422 L1164,408" stroke="#23262b" stroke-width="9" stroke-linecap="round"/>
+    <path d="M1126,422 L1116,408 M1154,422 L1164,408" stroke="#c9d1da" stroke-width="4" stroke-linecap="round"/>
+    <rect x="1125" y="414" width="30" height="25" rx="6" fill="#55bcc8" stroke="#23262b" stroke-width="3"/>
+    <rect x="1125" y="390" width="30" height="24" rx="8" fill="#c9d1da" stroke="#23262b" stroke-width="3"/>
+    <circle cx="1134" cy="400" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="1146" cy="400" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="1135" cy="400" r="2.2" fill="#23262b"/>
+    <circle cx="1147" cy="400" r="2.2" fill="#23262b"/>
+    <path d="M1134,407 Q1140,413 1146,407" fill="none" stroke="#23262b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M1116,408 L1116,376 M1164,408 L1164,376 M1140,390 L1140,376" stroke="#23262b" stroke-width="1.5"/>
+    <rect x="1110" y="372" width="60" height="7" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="1136" y="364" width="8" height="20" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+  </g>
   <!-- shutter rolled up -->
   <rect x="938" y="262" width="232" height="26" rx="6" fill="#c3cad3" class="ink" stroke-width="3"/>
   <line x1="942" y1="275" x2="1166" y2="275" stroke="#23262b" stroke-width="2"/>
@@ -126,29 +171,119 @@
   <rect x="650" y="300" width="14" height="104" fill="#9aa5b1" class="ink" stroke-width="3"/>
   <rect x="752" y="300" width="14" height="104" fill="#9aa5b1" class="ink" stroke-width="3"/>
   <rect x="638" y="284" width="140" height="30" rx="8" fill="#f7f8fa" class="ink"/>
-  <text x="708" y="306" class="tag" style="font-size:20px">CI</text>
+  <text x="688" y="306" class="tag" style="font-size:20px">CI</text>
+  <path d="M722,298 L731,307 L750,288" fill="none" stroke="#1f7a45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="660" cy="324" r="6" fill="#6cc04a" stroke="#23262b" stroke-width="2"/>
   <circle cx="756" cy="324" r="6" fill="#6cc04a" stroke="#23262b" stroke-width="2"/>
 
-  <!-- blocks moving on the belt -->
-  <rect x="400" y="342" width="58" height="58" rx="8" fill="#f4a93b" class="ink" stroke-width="3"/><text x="429.0" y="377.0" class="tag" style="font-size:16px">code</text>
-  <path d="M394,358 l-18,0 M390,370 l-24,0 M394,382 l-16,0" stroke="#23262b" stroke-width="3" stroke-linecap="round" fill="none"/>
-  <rect x="474" y="342" width="58" height="58" rx="8" fill="#ee7f93" class="ink" stroke-width="3"/><text x="503.0" y="377.0" class="tag" style="font-size:16px">test</text>
-  <rect x="680" y="342" width="58" height="58" rx="8" fill="#f4a93b" class="ink" stroke-width="3"/><text x="709.0" y="377.0" class="tag" style="font-size:16px">code</text>
-  <rect x="830" y="342" width="58" height="58" rx="8" fill="#ee7f93" class="ink" stroke-width="3"/><text x="859.0" y="377.0" class="tag" style="font-size:16px">test</text>
-  <path d="M824,358 l-18,0 M820,370 l-24,0 M824,382 l-16,0" stroke="#23262b" stroke-width="3" stroke-linecap="round" fill="none"/>
-  <rect x="906" y="342" width="58" height="58" rx="8" fill="#f4a93b" class="ink" stroke-width="3"/><text x="935.0" y="377.0" class="tag" style="font-size:16px">code</text>
-  <!-- the block under the arch passes its check -->
-  <path d="M694,330 L704,340 L724,318" fill="none" stroke="#1f7a45" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- puppet robots, the agents built by the coding agent, moving on the belt -->
+  <g>
+    <rect x="421" y="388" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="436" y="388" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <path d="M418,372 L408,358 M446,372 L456,358" stroke="#23262b" stroke-width="9" stroke-linecap="round"/>
+    <path d="M418,372 L408,358 M446,372 L456,358" stroke="#c9d1da" stroke-width="4" stroke-linecap="round"/>
+    <rect x="417" y="364" width="30" height="25" rx="6" fill="#f4a93b" stroke="#23262b" stroke-width="3"/>
+    <rect x="417" y="340" width="30" height="24" rx="8" fill="#c9d1da" stroke="#23262b" stroke-width="3"/>
+    <circle cx="426" cy="350" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="438" cy="350" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="427" cy="350" r="2.2" fill="#23262b"/>
+    <circle cx="439" cy="350" r="2.2" fill="#23262b"/>
+    <path d="M426,357 Q432,363 438,357" fill="none" stroke="#23262b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M408,358 L408,326 M456,358 L456,326 M432,340 L432,326" stroke="#23262b" stroke-width="1.5"/>
+    <rect x="402" y="322" width="60" height="7" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="428" y="314" width="8" height="20" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+  </g>
+  <path d="M400,350 l-18,0 M396,362 l-24,0 M400,374 l-16,0" stroke="#23262b" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <g>
+    <rect x="499" y="388" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="514" y="388" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <path d="M496,372 L486,358 M524,372 L534,358" stroke="#23262b" stroke-width="9" stroke-linecap="round"/>
+    <path d="M496,372 L486,358 M524,372 L534,358" stroke="#c9d1da" stroke-width="4" stroke-linecap="round"/>
+    <rect x="495" y="364" width="30" height="25" rx="6" fill="#ee7f93" stroke="#23262b" stroke-width="3"/>
+    <rect x="495" y="340" width="30" height="24" rx="8" fill="#c9d1da" stroke="#23262b" stroke-width="3"/>
+    <circle cx="504" cy="350" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="516" cy="350" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="505" cy="350" r="2.2" fill="#23262b"/>
+    <circle cx="517" cy="350" r="2.2" fill="#23262b"/>
+    <path d="M504,357 Q510,363 516,357" fill="none" stroke="#23262b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M486,358 L486,326 M534,358 L534,326 M510,340 L510,326" stroke="#23262b" stroke-width="1.5"/>
+    <rect x="480" y="322" width="60" height="7" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="506" y="314" width="8" height="20" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+  </g>
+  <g>
+    <rect x="697" y="388" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="712" y="388" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <path d="M694,372 L684,358 M722,372 L732,358" stroke="#23262b" stroke-width="9" stroke-linecap="round"/>
+    <path d="M694,372 L684,358 M722,372 L732,358" stroke="#c9d1da" stroke-width="4" stroke-linecap="round"/>
+    <rect x="693" y="364" width="30" height="25" rx="6" fill="#55bcc8" stroke="#23262b" stroke-width="3"/>
+    <rect x="693" y="340" width="30" height="24" rx="8" fill="#c9d1da" stroke="#23262b" stroke-width="3"/>
+    <circle cx="702" cy="350" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="714" cy="350" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="703" cy="350" r="2.2" fill="#23262b"/>
+    <circle cx="715" cy="350" r="2.2" fill="#23262b"/>
+    <path d="M702,357 Q708,363 714,357" fill="none" stroke="#23262b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M684,358 L684,326 M732,358 L732,326 M708,340 L708,326" stroke="#23262b" stroke-width="1.5"/>
+    <rect x="678" y="322" width="60" height="7" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="704" y="314" width="8" height="20" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+  </g>
+  <g>
+    <rect x="847" y="388" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="862" y="388" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <path d="M844,372 L834,358 M872,372 L882,358" stroke="#23262b" stroke-width="9" stroke-linecap="round"/>
+    <path d="M844,372 L834,358 M872,372 L882,358" stroke="#c9d1da" stroke-width="4" stroke-linecap="round"/>
+    <rect x="843" y="364" width="30" height="25" rx="6" fill="#a08ad6" stroke="#23262b" stroke-width="3"/>
+    <rect x="843" y="340" width="30" height="24" rx="8" fill="#c9d1da" stroke="#23262b" stroke-width="3"/>
+    <circle cx="852" cy="350" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="864" cy="350" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="853" cy="350" r="2.2" fill="#23262b"/>
+    <circle cx="865" cy="350" r="2.2" fill="#23262b"/>
+    <path d="M852,357 Q858,363 864,357" fill="none" stroke="#23262b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M834,358 L834,326 M882,358 L882,326 M858,340 L858,326" stroke="#23262b" stroke-width="1.5"/>
+    <rect x="828" y="322" width="60" height="7" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="854" y="314" width="8" height="20" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+  </g>
+  <path d="M826,350 l-18,0 M822,362 l-24,0 M826,374 l-16,0" stroke="#23262b" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <g>
+    <rect x="919" y="388" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="934" y="388" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <path d="M916,372 L906,358 M944,372 L954,358" stroke="#23262b" stroke-width="9" stroke-linecap="round"/>
+    <path d="M916,372 L906,358 M944,372 L954,358" stroke="#c9d1da" stroke-width="4" stroke-linecap="round"/>
+    <rect x="915" y="364" width="30" height="25" rx="6" fill="#f4a93b" stroke="#23262b" stroke-width="3"/>
+    <rect x="915" y="340" width="30" height="24" rx="8" fill="#c9d1da" stroke="#23262b" stroke-width="3"/>
+    <circle cx="924" cy="350" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="936" cy="350" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="925" cy="350" r="2.2" fill="#23262b"/>
+    <circle cx="937" cy="350" r="2.2" fill="#23262b"/>
+    <path d="M924,357 Q930,363 936,357" fill="none" stroke="#23262b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M906,358 L906,326 M954,358 L954,326 M930,340 L930,326" stroke="#23262b" stroke-width="1.5"/>
+    <rect x="900" y="322" width="60" height="7" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="926" y="314" width="8" height="20" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+  </g>
 
-  <!-- reject bin, with a block that failed its check -->
+  <!-- reject bin, with a puppet robot whose behaviour failed its check -->
   <g transform="translate(-90,0)">
+  <g transform="translate(814,560) rotate(-14)">
+    <g>
+    <rect x="-11" y="-12" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="4" y="-12" width="7" height="12" fill="#aeb8c3" stroke="#23262b" stroke-width="2.5"/>
+    <path d="M-14,-28 L-24,-42 M14,-28 L24,-42" stroke="#23262b" stroke-width="9" stroke-linecap="round"/>
+    <path d="M-14,-28 L-24,-42 M14,-28 L24,-42" stroke="#c9d1da" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-15" y="-36" width="30" height="25" rx="6" fill="#ee7f93" stroke="#23262b" stroke-width="3"/>
+    <rect x="-15" y="-60" width="30" height="24" rx="8" fill="#c9d1da" stroke="#23262b" stroke-width="3"/>
+    <circle cx="-6" cy="-50" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="6" cy="-50" r="5" fill="#ffffff" stroke="#23262b" stroke-width="2"/>
+    <circle cx="-5" cy="-50" r="2.2" fill="#23262b"/>
+    <circle cx="7" cy="-50" r="2.2" fill="#23262b"/>
+    <path d="M-6,-40 Q0,-45 6,-40" fill="none" stroke="#23262b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M-24,-42 L-24,-74 M24,-42 L24,-74 M0,-60 L0,-74" stroke="#23262b" stroke-width="1.5"/>
+    <rect x="-30" y="-78" width="60" height="7" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+    <rect x="-4" y="-86" width="8" height="20" rx="3" fill="#9b6a3c" stroke="#23262b" stroke-width="2.5"/>
+  </g>
+  </g>
   <rect x="770" y="540" width="96" height="62" rx="8" fill="#c98b4f" class="ink"/>
   <line x1="776" y1="560" x2="860" y2="560" stroke="#23262b" stroke-width="3"/>
-  <g transform="translate(818,520) rotate(-14)">
-    <rect x="-27" y="-27" width="54" height="54" rx="8" fill="#ee7f93" class="ink" stroke-width="3"/>
-    <path d="M-12,-12 L12,12 M12,-12 L-12,12" stroke="#e05a47" stroke-width="7" stroke-linecap="round"/>
-  </g>
+  <circle cx="852" cy="512" r="15" fill="#ffffff" class="ink" stroke-width="3"/>
+  <path d="M845,505 L859,519 M859,505 L845,519" stroke="#e05a47" stroke-width="5" stroke-linecap="round"/>
   </g>
 
   <!-- Given / When / Then board on an easel -->
