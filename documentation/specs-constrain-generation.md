@@ -4,7 +4,7 @@ title: "Who checks the agents that agents build?"
 date: 2026-12-16
 tags: [agentic, gherkin, bdd, testing, spec-driven-development, continuous-integration]
 excerpt: "Coding agents now build agentic systems from specs, and write the tests that gate them. A release gate needs the same independence as a security control: a behavioural contract, owned by humans and run in CI. Gherkin, a niche technology for twenty years, is the right shape for it."
-eyebrow: Behavior-Driven Development (BDD)
+eyebrow: Behavior-Driven Engineering
 image: /social/specs-constrain-generation.png
 image_alt: In a factory, a coding agent robot reads spec.md and builds small puppet robots. A conveyor moves them to a release warehouse, and a person with a Given, When, Then board checks the behaviour of every puppet at a CI arch on the way
 ---
