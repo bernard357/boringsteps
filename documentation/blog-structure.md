@@ -164,12 +164,14 @@ preview the queue as it will look on that day:
 TODAY=2027-01-15 make build
 ```
 
-A malformed `TODAY` stops the build rather than silently choosing a set. A
-GitHub Actions schedule rebuilds the site every three hours, so a due post is
-released on its day without a push. A single nightly run was not enough:
-GitHub delays scheduled runs under load, sometimes by most of a day. GitHub disables scheduled workflows in a public
-repository after 60 days without activity, which leaves a due post unlisted
-until the next push.
+A malformed `TODAY` stops the build rather than silently choosing a set. An
+external scheduler, cron-job.org, starts the deploy workflow every day at 06:07
+Paris time through the GitHub API, so a due post is released at a fixed hour
+on its day without a push. GitHub's own schedule was not enough: it delays
+scheduled runs under load, sometimes by most of a day, and drops some. A GitHub
+cron every three hours stays as a backup. GitHub disables the workflow in a
+public repository after 60 days without activity; the external trigger then
+fails, which sends an email, and the workflow has to be enabled again.
 
 Inside the generated artifacts the two rules combine. The index, the feed and
 `llms.txt` list a post when its `state` is allowed **and** its `date` is on or

@@ -3,16 +3,18 @@ name: Deploy VitePress site
 on:
   push:
     branches: [main]
+  # Daily release: cron-job.org dispatches this workflow every day at 06:07
+  # Paris time (04:07 or 05:07 UTC, always after midnight UTC), so a post dated
+  # in the future joins the index, the feed, and the home redirect at a fixed
+  # hour on its day, without a push. A post whose date has not come is still
+  # built and served, just unlisted (see scripts/build_posts.py). The token and
+  # the job are described in AGENTS.md.
   workflow_dispatch:
-  # Rebuild through the day so a post dated in the future joins the index, the
-  # feed, and the home redirect on its day, without a push. A post whose date
-  # has not come is still built and served, just unlisted (see
-  # scripts/build_posts.py).
-  # GitHub delays scheduled runs under load and drops some: a single run at
-  # 00:05 UTC started 1 to 21 hours late in December 2026, and two days had no
-  # run before mid-morning. So: every three hours, at minute 41 to stay off the
-  # crowded top of the hour and the round minutes. A rebuild on a day with no
-  # due post changes nothing. Cron is UTC; 00:41 UTC is 01:41 in Paris in winter.
+  # Backup only. GitHub delays scheduled runs under load and drops some: in
+  # December 2026 a nightly run started 1 to 21 hours late, and this cron ran
+  # 9 of about 55 slots in its first week. Minute 41 stays off the crowded top
+  # of the hour and the round minutes. A rebuild on a day with no due post
+  # changes nothing. Cron is UTC.
   schedule:
     - cron: '41 */3 * * *'
 
@@ -45,10 +47,11 @@ jobs:
       # Rendering non-regression gate: build WITHOUT the state filter so the
       # local-only rendering-test page is present, then validate it. A failure
       # surfaces as a job-summary table and an error annotation on the run.
-      # Skipped on the nightly run, which would double the build time to test
+      # Runs on pushes only: content changes only through a push, so the
+      # scheduled and dispatched runs would double the build time to test
       # content that has not changed.
       - name: Validate GFM + Mermaid rendering
-        if: github.event_name != 'schedule'
+        if: github.event_name == 'push'
         env:
           MATCHING_STATES: ""
         run: |
