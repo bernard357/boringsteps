@@ -12,17 +12,15 @@ image_alt: A garden of skills, where a robot sows seeds, a person waters a healt
 
 ![A garden of skills. A robot sows seeds from a bag of skills. In the bed, two seedlings grow next to a healthy review skill and two copies of a deploy skill: one is stale and bent, the other is smiling and watered by a person. On the right, old skills rest in a compost bin marked retired.](./media/agentic-skill/skills-garden.png)
 
-In April 2026, Garry Tan described a practice that he calls [skillify](https://x.com/garrytan/article/2046876981711769720). When an agent fails, do not ask it to do better next time. Turn the fix into a skill, with a script, tests and evals, so that the same failure cannot come back. Many of us work like this now. You solve a problem with the agent, you ask for a skill, and you are done.
+Suppose that two colleagues work on the same repository, which contains a skill named `deploy`. Both of them also have an older `deploy` skill in their home directory. One uses Claude Code, the other uses OpenCode, and both ask for a deployment. In our tests with this kind of setup, Claude Code executed the personal copy, and OpenCode executed the copy of the project. In other terms, the same request on the same code can follow two different procedures, and nobody gets a warning.
 
-Are you? The same article reports what happened after one month and more than 40 skills. An audit found 6 skills that the agent could not reach. They existed on disk, and the agent had no way to know about them. And the skill that makes skills had to evolve too. Its [first version](https://github.com/garrytan/gbrain/blob/d8613366a53380b23904d1a4e2c519025fc3bed9/skills/skillify/SKILL.md) in April had a checklist of 10 items. The [version of December](https://github.com/garrytan/gbrain/blob/bb91d56d8c5b7dec6e9a3be810dc672548a4ae97/skills/skillify/SKILL.md) has 15, and the history of the file counts 15 commits.
+How do we get there? In April 2026, Garry Tan described a practice that he calls [skillify](https://x.com/garrytan/article/2046876981711769720). When an agent fails, turn the fix into a skill, with a script, tests and evals, so that the same failure cannot come back. Many of us work like this now, and skills accumulate. The same article reports that after one month and more than 40 skills, an audit found 6 skills that the agent could not reach. They existed on disk, and the agent had no way to know about them.
 
-__In short.__ A skill is written in minutes, then it is copied, and after some months nobody knows which copy is the right one. We recommend treating skills as code. Put each skill where its knowledge belongs, keep one single source in git, ship it with a version, and review its scripts like any other dependency. We tested the usual options with Claude Code and OpenCode, and some results surprised us.
+__In short.__ A skill is written in minutes, then it is copied, and after some months nobody knows which copy is the right one. We recommend putting each skill where its knowledge belongs, keeping one single source in git, shipping it with a version, and reviewing its scripts like any other dependency. Others have already explained why skills need a life cycle. Here we look at what happens in practice, with tests on Claude Code and OpenCode, and with an audit of our own skill.
 
 ## A skill has a life after its creation
 
-A stale skill is worse than a missing skill, because the agent follows it with confidence. Suppose that a skill describes how to deploy, and that the deployment changes. The agent does not know. It executes the old procedure, and it explains to you that everything went well.
-
-Hence the need to look at the full life cycle, and not only at the first day.
+The idea of a life cycle is not ours. Max, at rmax.ai, describes [the full chain from acquisition to retirement](https://rmax.ai/notes/skill-lifecycle-platform-primitive/) for enterprise platforms. Remy maps [the research on each stage](https://redreamality.com/blog/agent-skills-2026-survey-lifecycle-map/), and an academic survey covers [124 papers](https://arxiv.org/abs/2607.10113) on skill libraries that change over time. For a team, a short version is enough:
 
 ```mermaid
 flowchart LR
@@ -34,7 +32,16 @@ flowchart LR
     Observe --> Retire
 ```
 
-In practice, this means that a skill needs an owner, a review, a test that can be repeated, a version, and a date to ask the question again: do we still need it? If nobody can answer, then retire the skill. This is what we do for code, and there is nothing new here.
+The difficult part is on the right side of this diagram. As Saqueib Ansari [explains](https://dev.to/saqueib/claude-code-skills-need-maintenance-not-just-a-good-first-draft-3bae), a skill that is out of date does not fail loudly. The agent continues to follow it, and the output looks plausible. He recommends giving each skill an owner, a date of last review, and a list of changes that trigger a new review.
+
+Is this a real problem, or a theoretical one? Two studies give numbers:
+
+- Researchers followed [2,462 skills copied from a public registry](https://arxiv.org/abs/2607.00911) into other repositories. 53% of them were never modified after the copy. Among these, 40% missed at least one update that had been made at the source.
+- Another team looked at [105 selected releases of 57 repositories](https://arxiv.org/abs/2608.21964), mostly in the field of AI. Each of these releases made a part of the related skills obsolete. Six agents were asked to update the skills, and the best one reached a score of 69.7% (F1, a balance between what was missed and what was changed by mistake).
+
+Of course, a skill that never changes can be perfectly fine. But the second study tells us that we cannot simply ask an agent to refresh the skills, and trust the result. Hence the need for an owner, a review, a test that can be repeated, and a version. From time to time, the owner should also ask: do we still need it? If nobody can answer, then retire the skill.
+
+Even the skill that makes skills had to evolve. Its [first version](https://github.com/garrytan/gbrain/blob/d8613366a53380b23904d1a4e2c519025fc3bed9/skills/skillify/SKILL.md) in April had a checklist of 10 items. The [version of December](https://github.com/garrytan/gbrain/blob/bb91d56d8c5b7dec6e9a3be810dc672548a4ae97/skills/skillify/SKILL.md) has 15, and the history of the file counts 15 commits.
 
 ## Where agents look for skills
 
@@ -42,7 +49,7 @@ Popular coding agents share the same [format](https://agentskills.io/specificati
 
 | Agent | In the repository | For the user | Same name in both |
 | --- | --- | --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | The user copy wins (tested) |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | The user copy wins (documented and tested) |
 | [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/` | `~/.agents/skills/` | Both can appear |
 | [Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference) | `.github/skills/`, `.agents/skills/`, `.claude/skills/` | `~/.copilot/skills/`, `~/.agents/skills/` | The repository wins |
 | [Cursor](https://cursor.com/docs/context/skills) | `.cursor/skills/`, `.agents/skills/` | `~/.cursor/skills/`, `~/.agents/skills/` | Not documented |
@@ -52,7 +59,7 @@ Popular coding agents share the same [format](https://agentskills.io/specificati
 
 The folder `.agents/skills/` is close to a common place, but Claude Code does not read it. Therefore, a team that uses several agents needs at least two folders.
 
-Look at the last column. We installed two skills with the same name, one in the project and one for the user. With the very same pair of folders, `.claude/skills/` and `~/.claude/skills/`, Claude Code 2.1.358 executed the user copy, and OpenCode 2.4.3 executed the project copy. In other terms, two colleagues on the same repository can follow two different procedures, and neither of them gets a warning. In addition, OpenCode lets you list extra skill folders in its configuration. When we listed `~/.agents/skills` there, the order was reversed and the user copy won.
+Look at the last column. We installed two skills with the same name, one in the project and one for the user. With the very same pair of folders, `.claude/skills/` and `~/.claude/skills/`, Claude Code 2.1.358 executed the user copy, and OpenCode 2.4.3 executed the project copy. This is the situation of our two colleagues. For Claude Code, this is the [documented rule](https://code.claude.com/docs/en/skills). It still surprises people: one user [reported it as a bug](https://github.com/anthropics/claude-code/issues/89207), and another one [asked for the project copy to win](https://github.com/anthropics/claude-code/issues/93075). In addition, OpenCode lets you list extra skill folders in its configuration. When we listed `~/.agents/skills` there, the order was reversed and the user copy won.
 
 Take note of a second trap. Large collections are easier to maintain in sub-folders, for example one per team. OpenCode finds the skills placed in `skills/team-a/`. Claude Code ignores them, without any message. If you want to keep groups in the source, then publish one flat level of symbolic links. This worked with both agents on macOS.
 
@@ -64,7 +71,7 @@ Should you keep all your skills in one personal repository, or put a `skills/` f
 - If the skill follows you across projects, then it lives in your personal repository, and it is installed at user level.
 - If several people rely on the skill, then it moves to a shared repository, with a named owner.
 
-A skill can be promoted from one level to the next. Typically, it starts in a project. When you copy it to a second project, this is the signal to move it to a shared place and to delete both copies. Do not keep the old copy "just in case", because of the precedence rules that we have just seen.
+A skill can be promoted from one level to the next. Typically, it starts in a project. When you copy it to a second project, this is the signal to move it to a shared place and to delete both copies. Do not keep the old copy "just in case", because of the precedence rules that we have just seen. Gene Avakyan, who builds a registry of skills, says it well: such a copy is [a fork without the discipline of a fork](https://agentprizm.com/blog/versioning-governing-agent-skills).
 
 Note that a user-level folder stays on one machine. For example, cloud sessions of Claude Code do not read your `~/.claude/skills/`, while the skills committed in the repository come with the clone.
 
@@ -92,6 +99,8 @@ A private GitHub repository is enough to host a marketplace. Your colleagues add
 The trap is in the version. We published a plugin with `"version": "1.0.0"`, then we changed the skill and we left the version as it was. After an explicit update, the users still had the old content, and the tool told them that they were at the latest version. When we removed the field `version`, each commit became a new version and the change was delivered. If you do not have a release process, then leave the version out.
 
 By default, users of your marketplace receive nothing automatically. Either each person turns on the auto-update, or an administrator does it for everyone in the managed settings. As soon as you have an administrator, we recommend the second option, because nobody has to remember anything.
+
+For the organization around the marketplace, look at the [experience of AutoScout24](https://tech.autoscout24.com/blog/posts/designing-a-coding-agent-skills-marketplace/). Each plugin has an owner in the `CODEOWNERS` file, and an automated check on each pull request validates, among other things, that the version has been bumped. This is a good answer to the trap above. Note that their Codex users install skills from the same repository, with `npx skills`.
 
 ### Across agents, with the GitHub CLI
 
@@ -153,4 +162,11 @@ The tests were run on 27 and 28 December 2026, on macOS, with Claude Code 2.1.35
 - [Map-reduce in an agent skill](./map-reduce-in-an-agent-skill), the skill that we audited here
 - [Agent Skills specification](https://agentskills.io/specification)
 - [How to really stop your agents from making the same mistakes](https://x.com/garrytan/article/2046876981711769720), by Garry Tan
+- [Claude Code skills need maintenance, not just a good first draft](https://dev.to/saqueib/claude-code-skills-need-maintenance-not-just-a-good-first-draft-3bae), by Saqueib Ansari
+- [The Skill Lifecycle Is the Missing Enterprise AI Platform Primitive](https://rmax.ai/notes/skill-lifecycle-platform-primitive/), by Max at rmax.ai
+- [Agent Skills in 2026](https://redreamality.com/blog/agent-skills-2026-survey-lifecycle-map/), a map of recent research by Remy
+- [Designing a Coding Agent Skills Marketplace for Your Organisation](https://tech.autoscout24.com/blog/posts/designing-a-coding-agent-skills-marketplace/), by Dominik Bermühler at AutoScout24
+- [From Registry to Repository](https://arxiv.org/abs/2607.00911), the study of how skills are copied and maintained
+- [Repo2Skill-Evo](https://arxiv.org/abs/2608.21964), the study of skills that go stale after a release
+- [Dynamic Agent Skills](https://arxiv.org/abs/2607.10113), the survey of 124 papers
 - [Agent Skills in the Wild](https://arxiv.org/abs/2601.10338), the study of 31,132 skills
