@@ -27,6 +27,7 @@ Usage:
 import argparse
 import glob
 import os
+import re
 import sys
 import time
 from collections.abc import Callable
@@ -43,6 +44,9 @@ PRICE_PER_MTOK = {
     "map": (1.0, 5.0),  # Claude Haiku 4.5
     "reduce": (3.0, 15.0),  # Claude Sonnet 4.5
 }
+
+# Folders that hold dependencies, never documents.
+SKIPPED_FOLDERS = {"node_modules", "__pycache__", "venv"}
 
 Invoke = Callable[[Any, str, str, str, int], tuple[str, dict]]
 
@@ -62,6 +66,7 @@ def load_settings() -> dict[str, Any]:
         ),
         "region": env("REGION", "eu-west-3"),
         "workers": int(env("WORKERS", "8")),
+        "max_inputs": int(env("MAX_INPUTS", "500")),
         "max_input_chars": int(env("MAX_INPUT_CHARS", "24000")),
         "map_max_tokens": int(env("MAP_MAX_TOKENS", "1024")),
         "reduce_max_tokens": int(env("REDUCE_MAX_TOKENS", "4096")),
@@ -131,33 +136,57 @@ def _echo(
     return text, usage
 
 
-def list_inputs(target: str, pattern: str) -> tuple[Path, list[Path]]:
-    """Resolve a folder (filtered by pattern) or a glob into sorted files."""
+def is_document(path: Path, base: Path) -> bool:
+    """Reject links that leave the base, hidden paths and dependency folders."""
+    real = path.resolve()
+    if not real.is_relative_to(base):
+        return False
+    return not any(
+        part.startswith(".") or part in SKIPPED_FOLDERS
+        for part in real.relative_to(base).parts
+    )
+
+
+def list_inputs(target: str, pattern: str) -> tuple[Path, list[Path], int]:
+    """Resolve a folder (filtered by pattern) or a glob into sorted files.
+
+    Returns the root that names the sources, the files, and how many matches
+    were skipped because they are not documents of the target.
+    """
     path = Path(target).resolve()
     if path.is_dir():
-        return path, sorted(p for p in path.glob(pattern) if p.is_file())
-    files = sorted(
-        Path(p).resolve()
-        for p in glob.glob(target, recursive=True)
-        if Path(p).is_file()
-    )
+        base = path
+        matches = [p for p in path.glob(pattern) if p.is_file()]
+    else:
+        # The base of a glob is its part before the first wildcard.
+        fixed = re.split(r"[*?\[]", target, maxsplit=1)[0]
+        base = Path(os.path.dirname(fixed) or ".").resolve()
+        matches = [Path(p) for p in glob.glob(target, recursive=True)]
+        matches = [p for p in matches if p.is_file()]
+    files = sorted({p.resolve() for p in matches if is_document(p, base)})
+    skipped = sum(1 for p in matches if not is_document(p, base))
     if not files:
-        return Path.cwd(), []
+        return base, [], skipped
+    if path.is_dir():
+        return base, files, skipped
     # Sources are named relative to the deepest folder shared by every match.
-    return Path(os.path.commonpath([p.parent for p in files])), files
+    return Path(os.path.commonpath([p.parent for p in files])), files, skipped
 
 
 # region map
 def map_one(
-    invoke: Invoke, client: Any, settings: dict, system: str, source: str, text: str
+    invoke: Invoke, client: Any, settings: dict, system: str, source: str, path: Path
 ) -> dict:
     """One input, one fresh context window, one bounded result."""
-    body = text[: settings["max_input_chars"]]
-    user = f"source: {source}\n\ndocument:\n{body}"
     try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+        body = text[: settings["max_input_chars"]]
+        user = f"source: {source}\n\ndocument:\n{body}"
         result, usage = invoke(
             client, settings["map_model"], system, user, settings["map_max_tokens"]
         )
+        if not result.strip():
+            raise ValueError("empty reply from the model")
     except Exception as exc:  # noqa: BLE001 - one failed input must not stop the rest
         return {"source": source, "status": "error", "error": str(exc)}
     return {
@@ -184,7 +213,7 @@ def run_map(
                 settings,
                 system,
                 path.relative_to(root).as_posix(),
-                path.read_text(encoding="utf-8", errors="replace"),
+                path,
             )
             for path in files
         ]
@@ -203,13 +232,17 @@ def run_map(
 
 
 # region reduce
+SOURCE_HEADING = re.compile(r"^(?=[ \t]*#+[ \t]*source:)", re.IGNORECASE | re.MULTILINE)
+
+
 def run_reduce(
     invoke: Invoke, client: Any, settings: dict, results: list[dict]
 ) -> tuple[str, dict]:
     """Fan in: one call over every small map result, in source order."""
     system = settings["reduce_prompt"].read_text(encoding="utf-8").strip()
     user = "\n\n".join(
-        f"## source: {r['source']}\n\n{r['result']}"
+        # A document must not forge the heading of another source.
+        f"## source: {r['source']}\n\n{SOURCE_HEADING.sub('> ', r['result'])}"
         for r in results
         if r["status"] == "ok"
     )
@@ -256,7 +289,7 @@ def print_summary(
     reduce_in = reduce_usage.get("inputTokens", 0)
     reduce_out = reduce_usage.get("outputTokens", 0)
     lines = [
-        f"  backend: {settings['backend']}",
+        f"  backend: {settings['backend']} (region {settings['region']})",
         f"  map: {len(ok)}/{len(results)} ok, {clipped} input(s) clipped, "
         + f"{truncated} result(s) hit the token cap",
         f"  map tokens: {map_in} in, {map_out} out ({settings['map_model']})",
@@ -289,9 +322,23 @@ def main() -> int:
     if settings["backend"] not in ("bedrock", "echo"):
         parser.error(f"unknown BACKEND: {settings['backend']}")
 
-    root, files = list_inputs(args.target, settings["glob"])
+    root, files, skipped = list_inputs(args.target, settings["glob"])
+    if args.results_dir:  # results of an earlier run are not documents
+        results_dir = args.results_dir.resolve()
+        files = [p for p in files if not p.is_relative_to(results_dir)]
+    if skipped:
+        print(
+            f"  skipped {skipped} file(s): hidden, dependency, or outside the target",
+            file=sys.stderr,
+        )
     if not files:
         parser.error(f"no input files match {args.target}")
+    if len(files) > settings["max_inputs"]:
+        parser.error(
+            f"{len(files)} input files, MAX_INPUTS is {settings['max_inputs']}"
+        )
+    if args.output and args.output.resolve() in files:
+        parser.error(f"--output would overwrite an input: {args.output}")
 
     started = time.perf_counter()
     if settings["backend"] == "echo":

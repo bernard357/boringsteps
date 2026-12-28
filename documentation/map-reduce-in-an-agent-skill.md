@@ -126,6 +126,7 @@ An agent reading the skill needs to know which knobs exist without reading the c
 | `REDUCE_MODEL` | `eu.anthropic.claude-sonnet-4-5-20250929-v1:0` | Reduce model, one call (stronger tier) |
 | `REGION` | `eu-west-3` | AWS region of the Bedrock client |
 | `WORKERS` | `8` | Size of the threading pool |
+| `MAX_INPUTS` | `500` | Number of files above which the run stops before any call |
 | `MAX_INPUT_CHARS` | `24000` | Characters of each input sent to the map call |
 | `MAP_MAX_TOKENS` | `1024` | Token cap on each map result |
 | `REDUCE_MAX_TOKENS` | `4096` | Token cap on the final output |
@@ -148,7 +149,8 @@ A skill is a folder. Ours follows the [Agent Skills](https://agentskills.io/spec
 map-reduce/
 ├── SKILL.md            # name, description, instructions, configuration table
 ├── scripts/
-│   └── map_reduce.py   # the orchestrator, with its dependencies inline
+│   ├── map_reduce.py   # the orchestrator, with its dependencies inline
+│   └── map_reduce.py.lock  # exact versions and checksums of dependencies
 ├── prompts/
 │   ├── map.md
 │   └── reduce.md
