@@ -5,10 +5,12 @@ tags: [agentic, skills, claude-code, opencode, supply-chain]
 excerpt: "Writing an agent skill takes minutes. Keeping it correct across agents, machines and colleagues is the real work. Where to put each skill, how to ship it, and what we observed when we tested it."
 eyebrow: Agentic Skills
 image: /social/life-cycle-of-agentic-skills.png
-image_alt: The life cycle of an agentic skill drawn as a loop of six steps, from capture to test, share, observe, revise and retire
+image_alt: A garden of skills, where a robot sows seeds, a person waters a healthy skill next to its stale copy, and old skills rest in a compost bin
 ---
 
 # You skillified everything. Now what?
+
+![A garden of skills. A robot sows seeds from a bag of skills. In the bed, two seedlings grow next to a healthy review skill and two copies of a deploy skill: one is stale and bent, the other is smiling and watered by a person. On the right, old skills rest in a compost bin marked retired.](./media/agentic-skill/skills-garden.png)
 
 In April 2026, Garry Tan described a practice that he calls [skillify](https://x.com/garrytan/article/2046876981711769720). When an agent fails, do not ask it to do better next time. Turn the fix into a skill, with a script, tests and evals, so that the same failure cannot come back. Many of us work like this now. You solve a problem with the agent, you ask for a skill, and you are done.
 
