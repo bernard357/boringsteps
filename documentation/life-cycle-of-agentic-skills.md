@@ -21,11 +21,9 @@ __In short.__ A skill is written in minutes, then it is copied, and after some m
 
 ## Skillify only gives birth
 
-An agentic skill is a folder of instructions that teaches a task to an agent. Anthropic introduced the concept in October 2025 for its own products, and published it as an open standard in December 2025. In October 2026 the standard was [donated to the Agentic AI Foundation](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation), under the Linux Foundation. According to this announcement, more than 70 agent platforms have adopted the format, 1 million skills have been published, and they have been installed nearly 280 million times. These are the numbers of Anthropic, and we have not found an independent count. But the direction is clear: in about one year, skills have become a common way to give procedures to agents.
-
 As per [the CoALA paper (Cognitive Architectures for Language Agents)](https://arxiv.org/abs/2309.02427), which provides a blueprint for agents with working, episodic, semantic, and procedural memory plus decision loops, skills are procedural long-term memory exposed to agentic software.
 
-An [agent skill](https://agentskills.io/specification) is a reusable package of instructions, scripts, and reference files that teaches an AI coding agent how to perform a particular task.
+As defined by Anthropic in October 2025, an [agent skill](https://agentskills.io/specification) is a reusable package of instructions, scripts, and reference files that teaches an AI coding agent how to perform a particular task.
 
 For example:
 
@@ -73,7 +71,7 @@ Also, if you distinguish skills deployed at user level and at repository level, 
 
 The table below reflects our tests and our analysis of the documentation in December 2026.
 
-| Agent | Skills in repository | Skills in user space | Same name in both |
+| Agent | Skills in repository | Skills in user space | Same name in both? |
 | --- | --- | --- | --- |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | The user copy wins (documented and tested) |
 | [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/` | `~/.agents/skills/` | Both can appear |
@@ -87,25 +85,9 @@ The folder `.agents/skills/` is close to a common place, but Claude Code does no
 
 The table explains observations from Alice (on Claude) and Bob (on OpenCode). We installed two skills with the same name, one in the project space and one in the user space. With the very same pair of folders, `.claude/skills/` and `~/.claude/skills/`, Claude Code 2.1.358 executed the user copy, and OpenCode 2.4.3 executed the project copy. For Claude Code, this is the [documented rule](https://code.claude.com/docs/en/skills). It still surprises people: one user [reported it as a bug](https://github.com/anthropics/claude-code/issues/89207), and another one [asked for the project copy to win](https://github.com/anthropics/claude-code/issues/93075). In addition, OpenCode lets you list extra skill folders in its configuration. When we listed `~/.agents/skills` there, the order was reversed and the user copy won. In other terms, for OpenCode, the priority between the project space and the user space depends on its configuration.
 
-## Only flat lists of skills are reliable
-
-Maybe you would like to group skills in sub-folders? This could ease the management of skills. Some appealing use cases:
-
-- You expose only top-level routing skills, and connect them to practical skills provided as sub-folders. For example, you are thinking about a packaged `github-workflows` that contains skills such as `create-github-issue`, `implement-github-issue`, `review-github-issue`, etc. Each contained skill has its own folder under `github-workflows/`, and the file `github-workflows/SKILL.md` mentions each sub-skill and when to use it.
-
-- You allow teams to package their specific skills. For example, the engineering team could offer `engineering-best-practices`, with encapsulated procedures that are carefully tuned and tested.
-
-Unfortunately, such a folding pattern is currently broken. Claude Code seems to ignore skills put in folders, without any message. I have tested several coding agents, and the results are mixed.
-
-At the end of the day, sub-skills will fail silently at scale. My advice is to spend no time on the logical grouping of skills. I did it, and after several days of work, I found that folded skills were blind spots for Claude and for other agents. The situation was worse than before grouping. I had to reverse it and to go back to a flat list of skills. What a waste of time and effort! Do not make the same mistake!
-
-For the time being, each skill should have its own top-level folder. That's it. You could use symbolic links for exposing folded skills, but is it worth the effort? Instead of grouping skills, I would suggest to go in the opposite direction, and to make skills as independent as possible.
-
-Now, consider sets of skills. Where should they be managed?
-
 ## Reference assets and executable scripts
 
-The specification recommends to keep `SKILL.md` [under 500 lines](https://agentskills.io/specification#progressive-disclosure), and to move detailed material to separate files. The agent loads these files only when they are needed. This is called progressive disclosure. The [best practices](https://agentskills.io/skill-creation/best-practices#structure-large-skills-with-progressive-disclosure) add an important detail: tell the agent when to read each file, because a generic "see references" is not enough.
+The specification recommends keeping `SKILL.md` [under 500 lines](https://agentskills.io/specification#progressive-disclosure), and moving detailed material to separate files. The agent loads these files only when they are needed. This is called progressive disclosure. The [best practices](https://agentskills.io/skill-creation/best-practices#structure-large-skills-with-progressive-disclosure) add an important detail: tell the agent when to read each file, because a generic "see references" is not enough.
 
 The [public skills of Anthropic](https://github.com/anthropics/skills) are good examples to look at:
 
@@ -144,13 +126,27 @@ If a skill comes with assets or with scripts, then start with this checklist:
 2. Treat scripts as production code. Lock the dependencies, limit the files that can be read, provide a dry run, and ask for a confirmation before spending money.
 3. Review the entire folder before you accept a skill from somebody else, and not only `SKILL.md`. Look for commands that run on their own, and for blanket approvals in `allowed-tools`. Then pin the version that you have reviewed.
 
+## Only flat lists of skills are reliable
+
+Maybe you would like to group skills in sub-folders? This could ease the management of skills. Some appealing use cases:
+
+- You expose only top-level routing skills, and connect them to practical skills provided as sub-folders. For example, you are thinking about a packaged `github-workflows` that contains skills such as `create-github-issue`, `implement-github-issue`, `review-github-issue`, etc. Each contained skill has its own folder under `github-workflows/`, and the file `github-workflows/SKILL.md` mentions each sub-skill and when to use it.
+
+- You allow teams to package their specific skills. For example, the engineering team could offer `engineering-best-practices`, with encapsulated procedures that are carefully tuned and tested.
+
+__Unfortunately, such a folding pattern is currently broken.__ Claude Code seems to ignore skills put in folders, without any message. I have tested several coding agents, and the results are mixed. This is weird.
+
+At the end of the day, sub-skills will fail silently at scale. My advice is to spend no time on the logical grouping of skills. I did it, and after several days of work, I found that folded skills were blind spots for Claude and for other agents. The situation was worse than before grouping. I had to reverse it and to go back to a flat list of skills. What a waste of time and effort! Do not make the same mistake...
+
+For the time being, each skill should have its own top-level folder. That's it. You could use symbolic links for exposing folded skills, but certainly not manually. Instead of grouping skills, you are advised to make them as independent and uncoupled as possible.
+
 ## General skills versus specialized skills
 
-There is general agreement that versioned skills are managed under git. The documentation of Claude Code recommends to [commit project skills](https://code.claude.com/docs/en/skills), so that the team gets them too. The Technology Radar of Thoughtworks describes [marketplaces built on git repositories](https://www.thoughtworks.com/radar/techniques/agent-plugin-marketplace), because copying files between repositories does not scale. Not everybody is convinced: Dylan Etkin, at Sleuth, argues that [skills move too fast for git](https://www.sleuth.io/post/agent-skills-move-too-fast-for-git), since the cycle of commit, review and merge is heavy for a draft. This is a fair point for personal drafts. For skills that other people rely on, we prefer to have the review.
+There is general agreement that versioned skills are managed under git. The documentation of Claude Code recommends [committing project skills](https://code.claude.com/docs/en/skills), so that the team gets them too. The Technology Radar of Thoughtworks describes [marketplaces built on git repositories](https://www.thoughtworks.com/radar/techniques/agent-plugin-marketplace), because copying files between repositories does not scale. Not everybody is convinced: Dylan Etkin, at Sleuth, argues that [skills move too fast for git](https://www.sleuth.io/post/agent-skills-move-too-fast-for-git), since the cycle of commit, review and merge is heavy for a draft. This is a fair point for personal skills. But for skills that other people rely on, I believe that managed changes are the preferable approach.
 
 This is giving us a basic question. Should skills go to consolidated repositories that can be fetched into user spaces of employees? Or should we spread skills across multiple repositories, so that they are exposed in contexts?
 
-For example, a skill `working-backwards` is an SOP that can be used for any new product of a company. But `search-duckdb-vectors` would obviously interest only users of the `duckdb-vectors` software package. This skill should be part of the package itself. Between these two extremes, you may have developed your home-grown skills, for your personal usage.
+For example, a skill `working-backwards` is an SOP that can be used for any new product of a company. But `skills/duckdb-vectors/SKILL.md` would obviously interest only users of the `duckdb-vectors` software package. This skill should be part of the package itself. Between these two extremes, you may have developed your home-grown skills, for your personal usage.
 
 Personal skills are often a good start for project skills and for team skills. A full gradation is fruitful, and we should recognize it. Let the scope of the knowledge decide:
 
@@ -160,7 +156,7 @@ Personal skills are often a good start for project skills and for team skills. A
 
 - Team skill - If several people rely on the skill, then move it to a shared repository, and manage it as a standalone digital product. Install this at user level across all computers and environments accessed by your team. The `working-backwards` example falls there. Even if management costs are limited, you need at least an explicit owner assigned, and some availability of this person to take care. These are true SOPs.
 
-A skill can be moved around. Typically, it starts in a project. When you copy it to a second project, this is the signal to move it to a shared place and to delete both copies. Do not keep the old copy "just in case", because of the precedence rules that we have just seen. Gene Avakyan, who builds a registry of skills, says it well: such a copy is [a fork without the discipline of a fork](https://agentprizm.com/blog/versioning-governing-agent-skills).
+A skill can be moved around. Typically, it starts in a project. When you copy it to a second project, this is the signal to move it to a shared place and to delete both copies. Do not keep the old copy "just in case", because of the precedence rules that we have seen above. Gene Avakyan, who builds a registry of skills, says it well: such a copy is [a fork without the discipline of a fork](https://agentprizm.com/blog/versioning-governing-agent-skills).
 
 If you want only one thing from this post, then take this decision rule:
 
@@ -176,7 +172,7 @@ Note that a user-level folder stays on one machine. When agentic environments ar
 
 ## Ship to Claude with versioned GitHub repositories
 
-The diagram below depicts the target configuration for the deployment of the Claude desktop application. Cloud sessions do not have access to local user space. They have to be connected to some repository privately. Note that a plugin installed on your computer is not visible there either: each person adds it to their [claude.ai account](https://code.claude.com/docs/en/plugins/install), or an administrator does it for the organization.
+The diagram below depicts the target configuration for the deployment of the Claude desktop application. Since cloud sessions do not have access to local user space, they have to be connected to some repository privately. A plugin installed on your computer is not visible there either: each person adds it to their [claude.ai account](https://code.claude.com/docs/en/plugins/install), or an administrator does it for the organization.
 
 ```mermaid
 flowchart LR
@@ -223,6 +219,8 @@ One single copy goes to `.agents/skills/`, where Codex and OpenCode find it. For
 
 - The file `skills-lock.json` records the exact commit and a checksum. Commit this file with the project, and `npx skills install` restores the same version elsewhere.
 
+- The installed `SKILL.md` is identical to the source, and the origin of the skill is recorded only in the lock file. Therefore, if somebody copies the folder of the skill to another place, then the lineage is lost. This is a difference with `gh skill`, described below.
+
 - Run `npx skills check` to look for updates and for local changes, and `npx skills update` to move forward.
 
 - To pin a release, put the tag in the command: `npx skills add owner/repo@v1.2.3 --skill my-skill`.
@@ -231,13 +229,15 @@ One single copy goes to `.agents/skills/`, where Codex and OpenCode find it. For
 
 ## Ship with GitHub CLI
 
-GitHub has announced advanced support of skills in [a recent blog post](https://blog.github.com/changelog/2026-04-16-manage-agent-skills-with-github-cli/). In a nutshell, the new command `gh skill` makes it easy to discover, install, manage, and publish agent skills from GitHub repositories. This works across multiple agent hosts including GitHub Copilot, Claude Code, Cursor, Codex, and Gemini CLI among others. I tested OpenCode as well, with success.
+GitHub has announced [recent support of skills](https://blog.github.com/changelog/2026-04-16-manage-agent-skills-with-github-cli/). The new command `gh skill` makes it easy to discover, install, manage, and publish agent skills from GitHub repositories. This works across multiple agent hosts including GitHub Copilot, Claude Code, Cursor, Codex, and Gemini CLI. I tested OpenCode as well, with success.
 
 ```mermaid
 flowchart LR
-    SkillRepo["Repository of skills"] --> | gh skill install | XyzLocal
-    subgraph XYZ
-        XyzLocal["~/.xyz/skills/"]
+    SkillRepo["Repository of skills"] -->| gh skill install | OpenCodeProject
+    SkillRepo -->| gh skill install --scope user | OpenCodeUser
+    subgraph OpenCode
+        OpenCodeProject[".agents/skills/"]
+        OpenCodeUser["~/.config/opencode/skills/"]
     end
 ```
 
@@ -260,13 +260,13 @@ Nevertheless, be aware of the following tips before your possible adoption of `g
 
 ## Integrate skills into autonomous agents
 
-A coding agent does a lot of work behind the scene. When you build your own agent, then the harness has to do it. There are three responsibilities to consider:
+A coding agent does a lot of work behind the scenes. When you build your own agent, then the harness has to do it. There are three responsibilities to consider:
 
 1. Discover: read the name and the description of each skill, and put them in the instructions of the model.
 2. Load: provide a tool to the model, so that it can get the full `SKILL.md` when the task requires it.
 3. Execute: decide if the agent can read the other files of the skill, and if it can run the scripts. Then decide where.
 
-[Pydantic AI](https://pydantic.dev/docs/ai/harness/skills/) covers the first two with the capability `Skills`, from the package `pydantic-ai-harness`. Here is an agent that ships with its own folder of skills:
+[Pydantic AI](https://pydantic.dev/docs/ai/harness/skills/) covers the first two with the capability `Skills`, from the package `pydantic-ai-harness`. Here is an example where the agent ships with its own folder of skills:
 
 ```python
 # /// script
@@ -289,13 +289,17 @@ agent = Agent(
 print(agent.run_sync("Review the last change").output)
 ```
 
-We have checked the mechanism with version 1.1.0 and a simulated model. At the first turn, the model sees one line per skill and one tool, `load_capability`. After the call to this tool, it receives the instructions of the skill.
+How does it work under the hood? On the first turn of the conversation, the model sees one line per skill and one tool, `load_capability`. After the call to this tool, it receives the instructions of the skill.
 
-Note that `Skills` looks only at the folders that you list. It ignores `.claude/skills/` and your home directory, so there is no collision of names with personal skills. The third responsibility stays with you. By default, the other files of the skill are not exposed. `read_files=True` allows the agent to read them, and scripts require a shell in a workspace that you provide. In production, this should be a sandbox. For a complete example with scripts, look at how we use [Strands Agents with the map-reduce skill](./map-reduce-in-an-agent-skill#in-an-autonomous-agent-with-strands).
+Note that `Skills` looks only at the folders that you list. It ignores `.claude/skills/` and your home directory, so there is no collision of names with personal skills.
+
+This specific harness allows for the loading of assets, but only if you pass `read_files=True` explicitly. The execution of scripts is not covered natively. This would require a shell in a workspace that you provide. In production, this should be a sandbox.
+
+For a complete example with scripts on another harness, look at how we use [Strands Agents with the map-reduce skill](./map-reduce-in-an-agent-skill#in-an-autonomous-agent-with-strands).
 
 ## Declare skill dependencies for autonomous agents
 
-With the previous tools, somebody types a command for each skill. An autonomous agent is built and deployed by a pipeline, so it is better to declare what it needs. This is the approach of [Agent Package Manager (APM)](https://microsoft.github.io/apm/), an open-source project from Microsoft. If you know `package.json` and its lock file, then you already know the principle.
+Instead of bundling skills explicitly in a harness, you could declare skills that you are relying on, and let a tool do the binding on your behalf. This is the approach of [Agent Package Manager (APM)](https://microsoft.github.io/apm/), an open-source project from Microsoft. If you know `package.json` and its lock file, then you already know the principle.
 
 The file `apm.yml` lists the skills, and can also list plugins and MCP servers:
 
@@ -310,7 +314,7 @@ dependencies:
         - map-reduce
 ```
 
-We have tested this very file with version 1.0.2:
+Here is what we observed on APM usage:
 
 - `apm install` puts the skill in `.claude/skills/` and in `.agents/skills/`. It also writes `apm.lock.yaml`, with the exact commit and a checksum for each file.
 
@@ -322,7 +326,7 @@ In addition, a company can write a policy that lists allowed sources. But APM co
 
 ## Manage private registries of trusted skills
 
-Because agentic skills are becoming differentiating assets, they need adapted protection schemes. The table below illustrates how technology vendors and service providers are quickly expanding their portfolio in this area. It comes from their documentation at the end of December 2026.
+Because agentic skills are becoming differentiating assets for the business, they need adapted protection schemes. The table below illustrates how technology vendors and service providers are quickly expanding their portfolio in this area.
 
 | Solution | Discover | Publish | Version | Govern | Distribute |
 |---|---|---|---|---|---|
@@ -337,7 +341,7 @@ Because agentic skills are becoming differentiating assets, they need adapted pr
 
 Here is a short introduction to each solution:
 
-- [GitHub `gh skill`](https://cli.github.com/manual/gh_skill) - Commands of the GitHub CLI, in preview, to search, install, update and publish skills. Releases can be made immutable.
+- [GitHub `gh skill`](https://cli.github.com/manual/gh_skill) - Commands of the GitHub CLI, to search, install, update and publish skills. Releases can be made immutable.
 
 - [Vercel `npx skills`](https://github.com/vercel-labs/skills) - The open-source command line behind [skills.sh](https://skills.sh). It can refuse commits that are too recent or that are not signed.
 
@@ -355,7 +359,18 @@ Here is a short introduction to each solution:
 
 This landscape is moving fast, and we have tested only the first three. If you have few skills, then a git repository is enough. Consider a registry when you have to prove who approved a skill, and who is using it.
 
-## Where will you put your next skills?
+## Gardening your skills
+
+If your organization is already creating skills steadily, then the next maturity level is likely to pin systematic reviews on your agenda. This is similar to gardening, where small actions can have big positive effects, if done in due time.
+
+| Phase | Guidance |
+|---|---|
+| Capture | Skillify! Check possible open-source skills as starting points. |
+| Test | Tune behavior on 2 coding agents, and on 2 autonomous agents. Review with peers. |
+| Share | Project or corporate repository? `gh` or `npx`? Private marketplace for Claude anyway. |
+| Observe | Arrange monthly sessions with real users. Focus on friction points. |
+| Revise | Ticket-driven changes. Periodically enhance the continuous integration of skills. |
+| Retire | Spot stale skills. A skill without a roadmap may be a zombie. |
 
 Alice and Bob do not need a new platform. They need one source for the skill `deploy`, one owner, and no forgotten copy in a home directory. Start there with your own skills: list them, delete the duplicates, and put a name next to each one that stays. If nobody wants to put a name, then you have found a candidate for retirement.
 
