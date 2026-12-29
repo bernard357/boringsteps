@@ -165,6 +165,8 @@ Before distributing the folder, we check three things:
 
 The third point excludes one route: uploading the skill as a zip file to the Claude apps. Skills uploaded there run in a hosted sandbox, which usually has neither your AWS credentials nor a route to your Bedrock endpoint. In other terms, keep this skill where the credentials are. Let us look at the two routes that we use every day: Claude Code in the IDE, with a human in the loop, and a Strands agent that runs on its own.
 
+If you manage several skills, or if you share them with colleagues, then the choice of the right place, the updates and the review of scripts are described in a separate post: [You skillified everything. Now what?](./life-cycle-of-agentic-skills)
+
 ### In the IDE, with Claude Code
 
 [Claude Code](https://code.claude.com/docs/en/skills) looks for skills in two places on your machine. A project skill is placed in `.claude/skills/<name>/` in the repository, and comes with every clone. A personal skill is placed in `~/.claude/skills/<name>/`, and is available in all your projects on this machine. The VS Code and JetBrains extensions run Claude Code, so they read the same folders.
