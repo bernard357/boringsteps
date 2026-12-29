@@ -3,7 +3,7 @@ title: "You skillified everything. Now what?"
 date: 2026-12-30
 tags: [agentic, skills, claude-code, opencode, supply-chain]
 excerpt: "Writing an agent skill takes minutes. Keeping it correct across agents, machines and colleagues is the real work. Where to put each skill, how to ship it, and what we observed when we tested it."
-eyebrow: Agentic Skills
+eyebrow: Agentic Pattern
 image: /social/life-cycle-of-agentic-skills.png
 image_alt: A garden of skills, where a robot sows seeds, a person waters a healthy skill next to its stale copy, and old skills rest in a compost bin
 state: production
