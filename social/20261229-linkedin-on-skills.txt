@@ -1,0 +1,22 @@
+You skillified everything. Now what?
+
+Alice and Bob ask their coding agent to deploy. Same request, same code, same skill name. But two different procedures are executed, and nobody gets a warning.
+
+On the computer of Alice, Claude Code executed the personal copy of the skill. On the workstation of Bob, OpenCode preferred the project copy.
+
+Skills are easy to write and to copy. But after some months nobody knows which copy is the right one. A stale skill does not fail loudly. The agent continues to follow it, and the output looks plausible.
+
+When everybody is using the same models and the same coding agents, skills become a business differentiator. So I tested how they live and travel across coding agents. There were some surprises:
+
+→ I grouped skills in sub-folders to keep them tidy. They became blind spots for Claude and for other agents.
+→ We changed a skill in a private marketplace, and not its version. Users kept the old content, and were told that they had the latest.
+→ Researchers followed 2,462 skills copied across repositories. More than half were never modified after the copy.
+
+My recommendation: before you go with corporate processes and private registries, put gardening discipline in place. Garry Tan told us to skillify. The next step is to test, share, observe, revise, and retire.
+
+The full post has a decision rule for the location of each skill, and the traps of each shipping channel:
+https://boringsteps.org/life-cycle-of-agentic-skills
+
+How many copies of your most critical skill do you have today, and who owns it?
+
+#AgentSkills #AIAgents #AgenticAI #ClaudeCode #OpenCode #PlatformEngineering
