@@ -13,7 +13,7 @@ state: production
 
 ![A garden of skills. A robot sows seeds from a bag of skills. In the bed, two seedlings grow next to a healthy review skill and two copies of a deploy skill: one is stale and bent, the other is smiling and watered by a person. On the right, old skills rest in a compost bin marked retired.](./media/agentic-skill/skills-garden.png)
 
-__In short.__ A skill is written in minutes, then it is copied, and after some months nobody knows which copy is the right one. How can we improve skill management? This is another boring but necessary homework, which combines public analysis with narrow tests. Others have already explained why skills need a life cycle. Here I look at what happens in practice, with tests on Claude Code and OpenCode, and with an audit of our own skills. There are surprising divergences across tools. The GitHub CLI now better supports skills, as does `npx skills`, and these are helpful. Your skills deserve at least gardening discipline, with planned activities.
+__In short.__ A skill is written in minutes, then it is copied, and after some months nobody knows which copy is the right one. How can we improve skill management? This is another boring but necessary homework, which combines public analysis with narrow tests. Others have already explained why skills need a life cycle. Here I look at what happens in practice, with tests on Claude Code and OpenCode, and with an audit of one of our own skills. There are surprising divergences across tools. The GitHub CLI now better supports skills, as does `npx skills`, and these are helpful. Your skills deserve at least gardening discipline, with planned activities.
 
 ---
 
