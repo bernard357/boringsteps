@@ -36,7 +36,7 @@ For example:
 
 Technically, an agentic skill typically contains a `SKILL.md` file with YAML metadata and instructions. Selected parts of [the YAML metadata (aka, "front-matter")](https://agentskills.io/specification#frontmatter) are injected into every prompt given to a model. The model can load the full skill when needed, and this makes the skill content visible in subsequent prompts.
 
-The call for action from Garry Tan relates to the revolution in business automation brought by agentic skills. Where [Standard Operating Procedures (SOP)](https://en.wikipedia.org/wiki/Standard_operating_procedure) explain processes to human beings, agentic skills also package several operational capabilities. Typically:
+The call to action from Garry Tan relates to the revolution in business automation brought by agentic skills. Where [Standard Operating Procedures (SOP)](https://en.wikipedia.org/wiki/Standard_operating_procedure) explain processes to human beings, agentic skills also package several operational capabilities. Typically:
 
 1. Knowledge: What the agent needs to know.
 2. Instructions: How the task should be performed.
@@ -328,7 +328,7 @@ Some remarks on APM:
 
 - `apm audit` lists the files that have been modified locally. For pull requests, the documentation recommends `apm audit --ci`.
 
-In addition, a company can write a policy that lists allowed sources. This making APM a stepping stone towards enterprise governance on AI dependencies, including skills.
+In addition, a company can write a policy that lists allowed sources. This makes APM a stepping stone towards enterprise governance of AI dependencies, including skills.
 
 ## Manage private registries of trusted skills
 
