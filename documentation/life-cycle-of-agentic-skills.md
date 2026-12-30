@@ -13,15 +13,17 @@ state: production
 
 ![A garden of skills. A robot sows seeds from a bag of skills. In the bed, two seedlings grow next to a healthy review skill and two copies of a deploy skill: one is stale and bent, the other is smiling and watered by a person. On the right, old skills rest in a compost bin marked retired.](./media/agentic-skill/skills-garden.png)
 
+__In short.__ A skill is written in minutes, then it is copied, and after some months nobody knows which copy is the right one. How can we improve skill management? This is another boring but necessary homework, which combines public analysis with narrow tests. Others have already explained why skills need a life cycle. Here I look at what happens in practice, with tests on Claude Code and OpenCode, and with an audit of our own skills. There are surprising divergences across tools. The GitHub CLI now better supports skills, as does `npx skills`, and these are helpful. Your skills deserve at least gardening discipline, with planned activities.
+
+---
+
 Alice and Bob are software engineers in the same company. Alice has a strong preference for working on Claude. Bob is leaning towards OpenCode. Both rely on a skill named `deploy` for updating the production environment. So far so good. But they soon uncover that they handle different versions of this critical skill. For Alice, Claude Code executes a stale copy of `deploy` in her personal folder. For Bob, OpenCode executes the copy of the skill in the project repository. In other terms, the same request on the same code can follow two different procedures, and nobody gets a warning.
 
-How do we get there? In April 2026, Garry Tan described a practice that he calls [skillify](https://x.com/garrytan/article/2046876981711769720). When an agent fails, turn the fix into a skill, with a script, tests and evals, so that the same failure cannot come back. Many of us work like this now, and skills accumulate. The same article reports that after one month of intense practice, more than 40 skills were created. But an audit found 6 skills that the agent could not reach. They existed on disk, and the agent had no way to know about them.
-
-__In short.__ A skill is written in minutes, then it is copied, and after some months nobody knows which copy is the right one. How can we improve skill management? This is another boring but necessary homework, which combines public analysis with narrow tests. Others have already explained why skills need a life cycle. Here we look at what happens in practice, with tests on Claude Code and OpenCode, and with an audit of our own skills. There are surprising divergences across tools. We provide guiding principles that, in the end, position skills as another dependency to manage. The GitHub CLI now better supports skills, as does `npx skills`, and these are helpful.
+How do we get there? Many of us iterate on skills, and they accumulate. In April 2026, Garry Tan described a practice that he calls [skillify](https://x.com/garrytan/article/2046876981711769720). When an agent fails, turn the fix into a skill, with a script, tests and evals, so that the same failure cannot come back. The same article reports that after one month of intense practice, more than 40 skills were created. But an audit found 6 skills that the agent could not reach. They existed on disk, and the agent had no way to know about them. Beyond the flow of new skills, the stock of skills needs management efforts too.
 
 ## Skillify only gives birth
 
-As per [the CoALA paper (Cognitive Architectures for Language Agents)](https://arxiv.org/abs/2309.02427), which provides a blueprint for agents with working, episodic, semantic, and procedural memory plus decision loops, skills are procedural long-term memory exposed to agentic software.
+The [CoALA](https://arxiv.org/abs/2309.02427) paper (Cognitive Architectures for Language Agents) provides a blueprint for agents with working, episodic, semantic, and procedural memory plus decision loops. From this classification, skills are procedural long-term memory exposed to agentic software.
 
 As defined by Anthropic in October 2025, an [agent skill](https://agentskills.io/specification) is a reusable package of instructions, scripts, and reference files that teaches an AI coding agent how to perform a particular task.
 
@@ -34,7 +36,7 @@ For example:
 
 Technically, an agentic skill typically contains a `SKILL.md` file with YAML metadata and instructions. Selected parts of [the YAML metadata (aka, "front-matter")](https://agentskills.io/specification#frontmatter) are injected into every prompt given to a model. The model can load the full skill when needed, and this makes the skill content visible in subsequent prompts.
 
-The call to action from Garry Tan relates to the revolution in business automation brought by agentic skills. Where [Standard Operating Procedures (SOP)](https://en.wikipedia.org/wiki/Standard_operating_procedure) explain processes to human beings, agentic skills also package several operational capabilities. Typically:
+The call for action from Garry Tan relates to the revolution in business automation brought by agentic skills. Where [Standard Operating Procedures (SOP)](https://en.wikipedia.org/wiki/Standard_operating_procedure) explain processes to human beings, agentic skills also package several operational capabilities. Typically:
 
 1. Knowledge: What the agent needs to know.
 2. Instructions: How the task should be performed.
@@ -49,17 +51,19 @@ If you don't have one, here is a simplified representation of the life cycle for
 
 ![The life cycle of a skill is a loop of four steps: test, share, observe, revise, and test again. A new skill enters the loop at the test step, after capture. An old skill leaves the loop at the observe step, and is retired.](./media/agentic-skill/skills-life-cycle.excalidraw.png)
 
-In the absence of comprehensive skill management, field deployments stick to stuff that has been pushed once. As Saqueib Ansari [explains](https://dev.to/saqueib/claude-code-skills-need-maintenance-not-just-a-good-first-draft-3bae), a skill that is out of date does not fail loudly. The agent continues to follow it, and the output looks plausible. He recommends giving each skill an owner, a date of last review, and a list of changes that trigger a new review.
+Since skills are rather new, most of us focus on the Capture and Test steps. Our fascination with everything related to Artificial Intelligence can make us seek definitive answers, including skills.
 
-Our fascination with everything related to Artificial Intelligence can make us seek definitive answers, including skills. Some data points converge on our current laziness on the topic:
+Some data points converge on our current laziness on the topic:
 
-- We are still referring to skillify as if it was carved in stone. But it is still evolving quickly. Its [first version](https://github.com/garrytan/gbrain/blob/d8613366a53380b23904d1a4e2c519025fc3bed9/skills/skillify/SKILL.md) in April had a checklist of 10 items. The [version of December](https://github.com/garrytan/gbrain/blob/bb91d56d8c5b7dec6e9a3be810dc672548a4ae97/skills/skillify/SKILL.md) has 15, and the history of the file counts 15 commits.
+- We are still referring to skillify as if it was carved in stone. But it is evolving quickly. Its [first version](https://github.com/garrytan/gbrain/blob/d8613366a53380b23904d1a4e2c519025fc3bed9/skills/skillify/SKILL.md) in April had a checklist of 10 items. The [version of December](https://github.com/garrytan/gbrain/blob/bb91d56d8c5b7dec6e9a3be810dc672548a4ae97/skills/skillify/SKILL.md) has 15, and the history of the file counts 15 commits.
 
 - Researchers followed [2,462 skills copied from a public registry](https://arxiv.org/abs/2607.00911) into other repositories. 53% of them were never modified after the copy. Among these, 40% missed at least one update that had been made at the source.
 
 - Another team looked at [105 selected releases of 57 repositories](https://arxiv.org/abs/2608.21964), mostly in the field of AI. Each of these releases made a part of the related skills obsolete. Six agents were asked to update the skills, and the best one reached a score of 69.7% (F1, a balance between what was missed and what was changed by mistake).
 
-So, if you already manage skills consistently in your enterprise, you are doing better than most businesses nowadays. As observed, we cannot rely solely on agents for improving the situation auto-magically.
+ As Saqueib Ansari [explains](https://dev.to/saqueib/claude-code-skills-need-maintenance-not-just-a-good-first-draft-3bae), a skill that is out of date does not fail loudly. The agent continues to follow it, and the output looks plausible. He recommends giving each skill an owner, a date of last review, and a list of changes that trigger a new review.
+
+ So, if you already manage skills consistently in your enterprise, you are doing better than most businesses nowadays. As observed, we cannot rely solely on agents for improving the situation auto-magically.
 
 And the competition in coding agents has created a minefield on skills. Let us have a practical look.
 
@@ -112,13 +116,13 @@ The diagram of the life cycle, above in this page, has been embedded with this s
 
 Such an extension of `SKILL.md` with reference assets and with executable software is appealing. However, there are inherent limits and risks that you have to be aware of.
 
-- Avoid binary assets - Most large models today are restricted to textual input. Think Markdown, JSON and derivatives, XML and derivatives, YAML, any programming and configuration language. But avoid office automation formats, compressed images, sounds and videos even if they are popular. The exception to this rule is when you do use a model that is adapted to binary formats.
+- Binary assets are not readable - Most large models today are restricted to textual input. Think Markdown, JSON and derivatives, XML and derivatives, YAML, any programming and configuration language. But avoid office automation formats, compressed images, sounds and videos even if they are popular. The exception to this rule is when you do use a model that is adapted to binary formats.
 
 - Code is inherently more vulnerable than a passive asset - A [study of 31,132 public skills](https://arxiv.org/abs/2601.10338) collected in December 2025 found at least one vulnerability in 26.1% of them. The rate is 40.6% for skills that bundle scripts, and 24.2% for skills made only of instructions. This is only one data point to consider cautiously. But it is indicative of a multiplying effect on vulnerabilities introduced with code in complex skills. In Claude Code, a line with `` !`command` `` is executed before the model reads the skill. You have been warned.
 
-- Use blueprints for code in skills - As an example, the audit of our [map-reduce skill](./map-reduce-in-an-agent-skill) resulted in three high-priority findings: code could access data outside the target folder, software dependencies were not locked, and costs from execution were not approved. Related fixes are not complicated. Every piece of code requires consistent evaluation, including those embedded in skills.
+- Code in skills must be reviewed too - As an example, the audit of our [map-reduce skill](./map-reduce-in-an-agent-skill) resulted in three high-priority findings: code could access data outside the target folder, software dependencies were not locked, and costs from execution were not approved. Related fixes are not complicated. Every piece of code requires consistent evaluation, including those embedded in skills.
 
-- Take guardrails into consideration - When skills are brought to autonomous agents, then code should be executed in a sandbox. This can drastically limit the capabilities of the scripts, and generate unexpected errors. Also, beware of air-gapped environments, where code cannot even download dependencies. This is where the standard Python library can bring a lot compared to other languages. But if code executes within a web browser, then you are mostly limited to JavaScript.
+- Guardrails can kill your code - When skills are brought to autonomous agents, then code should be executed in a sandbox. This can drastically limit the capabilities of the scripts, and generate unexpected errors. Also, beware of air-gapped environments, where code cannot even download dependencies. This is where the standard Python library can bring a lot compared to other languages. But if code executes within a web browser, then you are mostly limited to JavaScript.
 
 If a skill comes with assets or with scripts, then start with this checklist:
 
@@ -142,7 +146,7 @@ For the time being, each skill should have its own top-level folder. That's it. 
 
 ## General skills versus specialized skills
 
-There is general agreement that versioned skills are managed under git. The documentation of Claude Code recommends [committing project skills](https://code.claude.com/docs/en/skills), so that the team gets them too. The Technology Radar of Thoughtworks describes [marketplaces built on git repositories](https://www.thoughtworks.com/radar/techniques/agent-plugin-marketplace), because copying files between repositories does not scale. Not everybody is convinced: Dylan Etkin, at Sleuth, argues that [skills move too fast for git](https://www.sleuth.io/post/agent-skills-move-too-fast-for-git), since the cycle of commit, review and merge is heavy for a draft. This is a fair point for personal skills. But for skills that other people rely on, I believe that managed changes are the preferable approach.
+There is general agreement that versioned skills are managed under git. The documentation of Claude Code recommends [committing project skills](https://code.claude.com/docs/en/skills), so that the team gets them too. The Technology Radar of Thoughtworks describes [marketplaces built on git repositories](https://www.thoughtworks.com/radar/techniques/agent-plugin-marketplace), because copying files between repositories does not scale. Both the GitHub CLI and `npx skills` rely on git repositories for the persistence of skills.
 
 This is giving us a basic question. Should skills go to consolidated repositories that can be fetched into user spaces of employees? Or should we spread skills across multiple repositories, so that they are exposed in contexts?
 
@@ -150,25 +154,25 @@ For example, a skill `working-backwards` is an SOP that can be used for any new 
 
 Personal skills are often a good start for project skills and for team skills. A full gradation is fruitful, and we should recognize it. Let the scope of the knowledge decide:
 
-- Project skill - If the skill depends on one code base, then it lives in this repository. It is iterated in tickets along with the code that it describes, and it comes with every clone of the repository. The `duckdb-vectors` package [on GitHub](https://github.com/bernard357/duckdb-vectors) is an example of this pattern. Management costs of such skills are blended into project costs.
+- Project skill - If the skill depends on one code base, then it lives in this repository. It is iterated in tickets along with the code that it describes, and it is distributed with every clone of the repository. The `duckdb-vectors` package [on GitHub](https://github.com/bernard357/duckdb-vectors) is an example of this pattern. Management costs of such skills are blended into project costs.
 
 - Personal skill - If the skill follows you across projects, then it lives in one of your personal repositories. Install this at user level across computers and environments that you rely on. There are no explicit management costs for such skills. You are on your own to devote some time and effort to these, or not.
 
-- Team skill - If several people rely on the skill, then move it to a shared repository, and manage it as a standalone digital product. Install this at user level across all computers and environments accessed by your team. The `working-backwards` example falls there. Even if management costs are limited, you need at least an explicit owner assigned, and some availability of this person to take care. These are true SOPs.
-
-A skill can be moved around. Typically, it starts in a project. When you copy it to a second project, this is the signal to move it to a shared place and to delete both copies. Do not keep the old copy "just in case", because of the precedence rules that we have seen above. Gene Avakyan, who builds a registry of skills, says it well: such a copy is [a fork without the discipline of a fork](https://agentprizm.com/blog/versioning-governing-agent-skills).
+- Team skill - If several people rely on a skill, then move it to a shared repository, and manage it as a standalone digital product. Install this at user level across all computers and environments accessed by your team. The `working-backwards` example falls there. Even if management costs are limited, you need at least an explicit owner assigned, and some availability of this person to take care. These are true modernized SOPs, meaning, business assets to be managed.
 
 If you want only one thing from this post, then take this decision rule:
 
 ```mermaid
-flowchart TD
+flowchart LR
     A{Does it depend on one code base?} -->|Yes| B[Folder in this repository]
     A -->|No| C{Do other people rely on it?}
     C -->|No| D[Your personal repository]
     C -->|Yes| E[Shared repository with an owner]
 ```
 
-Note that a user-level folder stays on one machine. When agentic environments are deployed in the cloud, then you have to push skills there. Typically, cloud sessions of Claude Code do not read your `~/.claude/skills/`, even if you run them via the desktop application. They read the skills that are committed in the project. For the other skills, this is where you need a plugin marketplace.
+A skill can be moved around. Typically, it starts in a project. When you copy it to a second project, this is the signal to move it to a shared place and to delete both copies. Do not keep the old copy "just in case", because of the precedence rules that we have seen above. Gene Avakyan, who builds a registry of skills, says it well: such a copy is [a fork without the discipline of a fork](https://agentprizm.com/blog/versioning-governing-agent-skills).
+
+Note that a user-level folder stays on one machine. When agentic environments are deployed in the cloud, then you have to push skills there. Typically, cloud sessions of Claude Code do not read your `~/.claude/skills/`, even if you run them via the desktop application. This is where you need a plugin marketplace.
 
 ## Ship to Claude with versioned GitHub repositories
 
@@ -209,13 +213,15 @@ flowchart LR
     end
 ```
 
-We have tested the project installation with version 1.13.1, for three agents at once:
+I have tested the project installation with version 1.13.1, for three agents at once:
 
 ```shell
 $ npx skills add bernard357/boringsteps --skill map-reduce -a codex -a opencode -a claude-code
 ```
 
-One single copy goes to `.agents/skills/`, where Codex and OpenCode find it. For Claude Code, the tool adds a symbolic link in `.claude/skills/`. This is a good answer to the problem of multiple folders. In addition:
+One single copy goes to `.agents/skills/`, where Codex and OpenCode find it. For Claude Code, the tool adds a symbolic link in `.claude/skills/`. This is a good answer to the problem of multiple folders.
+
+In addition:
 
 - The file `skills-lock.json` records the exact commit and a checksum. Commit this file with the project, and `npx skills install` restores the same version elsewhere.
 
@@ -243,7 +249,7 @@ flowchart LR
 
 The GitHub extension to skills is a natural fit, if you observe that versioning is already covered with git commits, and that there is a single data model behind it.
 
-Nevertheless, be aware of the following tips before your possible adoption of `gh skill`:
+Be aware of the following tips before your possible adoption of `gh skill`:
 
 - When `gh skill` installs a skill, it writes tracking metadata (repository, ref, tree SHA) directly into the front-matter of `SKILL.md`. Because provenance data lives inside the skill file itself, it travels with the skill no matter where it ends up. Lineage of skills is becoming straightforward.
 
@@ -314,15 +320,15 @@ dependencies:
         - map-reduce
 ```
 
-Here is what we observed on APM usage:
+Some remarks on APM:
 
-- `apm install` puts the skill in `.claude/skills/` and in `.agents/skills/`. It also writes `apm.lock.yaml`, with the exact commit and a checksum for each file.
+- `apm install` correctly puts the skill in `.claude/skills/` and in `.agents/skills/`. It also writes `apm.lock.yaml`, with the exact commit and a checksum for each file.
 
 - `apm install --frozen` installs what the lock file says, and nothing else. When we modified a deployed skill by hand, the command stopped with an error. This is what you want in a pipeline.
 
 - `apm audit` lists the files that have been modified locally. For pull requests, the documentation recommends `apm audit --ci`.
 
-In addition, a company can write a policy that lists allowed sources. But APM controls what is installed, and not what is executed. In other terms, you still need a sandbox at run time.
+In addition, a company can write a policy that lists allowed sources. This making APM a stepping stone towards enterprise governance on AI dependencies, including skills.
 
 ## Manage private registries of trusted skills
 
@@ -339,7 +345,7 @@ Because agentic skills are becoming differentiating assets for the business, the
 | Port | ✓ | ✓ | With git | ✓ | ✓ |
 | Skilly | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-Here is a short introduction to each solution:
+Consider this as a sample of what the market can offer. Let me briefly introduce each of these solutions:
 
 - [GitHub `gh skill`](https://cli.github.com/manual/gh_skill) - Commands of the GitHub CLI, to search, install, update and publish skills. Releases can be made immutable.
 

@@ -11,18 +11,20 @@ image_alt: A robot hangs a new tag on a clothesline of tagged pages, while a duc
 
 # Right passage, wrong document? Tagged Retrieval puts the document back
 
-This story is ours. We lived it over several weeks, while we improved the search of [duckdb-vectors](https://github.com/bernard357/duckdb-vectors). This is the frugal search library that we [introduced earlier](/duckdb-vectors). We tell the story through the eyes of a knowledge manager, because this is the person who faces the problem first, and who has to fix it. The Cedar and Birch pages are an example to open the story. The corpus and the measurements are real.
-
 ![Chunks hang on a clothesline, each with a tag that names its document: Cedar, Birch, 2024, Acme. A robot brings a contextual tag written for a section, and a duck finds the right chunk by its tag.](./media/tagged-retrieval/tags-on-chunks.png)
-
-We call the pattern Tagged Retrieval. Each chapter is one idea, its implementation, the progress it brought, and the obstacle that came next. The commands are those of `duckdb-vectors`, but the pattern is not specific to it. You can apply Tagged Retrieval with any search stack.
 
 In a nutshell:
 
 - To be searched, a page is cut into small pieces. Each piece then loses the facts that say which page it comes from, such as the name of the product.
 - Tagged Retrieval writes a few of these facts back in front of each piece, as short tags: the title, the headings, and some metadata of the page.
 - On questions that need the page to be answered, this removes 24% to 29% of the search failures.
-- Every number on the public corpora comes with a command and an expected output.
+
+---
+
+This story is ours. We lived it over several weeks, while we improved the search of [duckdb-vectors](https://github.com/bernard357/duckdb-vectors). This is the frugal search library that we [introduced earlier](/duckdb-vectors). We tell the story through the eyes of a knowledge manager, because this is the person who faces the problem first, and who has to fix it. The Cedar and Birch pages are an example to open the story. The corpus and the measurements are real.
+
+We call the pattern Tagged Retrieval. Each chapter is one idea, its implementation, the progress it brought, and the obstacle that came next. The commands are those of `duckdb-vectors`, but the pattern is not specific to it. You can apply Tagged Retrieval with any search stack.
+
 
 ## The complaint
 

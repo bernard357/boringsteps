@@ -13,13 +13,16 @@ image_alt: In a factory, a coding agent robot reads spec.md and builds small pup
 
 ![In a factory, a coding agent robot reads spec.md and builds small puppet robots, the agents it generates. A conveyor moves them continuously to a release warehouse. Between the two, a person with a Given, When, Then board checks the behaviour of every puppet at a CI arch, and a puppet that failed its check sits sad in a reject bin.](./media/gherkin/factory-ci.png)
 
+__In short.__ A spec constrains what an agent generates. It does not control the actual behaviour of the resulting agentic system. When the tests come from the same spec as the code, a gap in the spec passes through both. Security practitioners learned long ago that a control has to sit outside the system it controls. Release gates for generated agentic systems need the same independence, that is: a short behavioural contract, owned by humans, out of reach of the coding agent, and run in CI before production. I believe that Gherkin fits this role better today than it ever did for deterministic software.
+
+---
+
 Since the concept has been documented on Martin Fowler's website, everybody around me refers daily to [Spec-Driven Development (SDD)](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html). OpenSpec? BMAD? Spec Kit? AI-DLC? Any other? Home-grown? Whatever your specific way of working or methodology on SDD, in the end you may write Markdown files, add constraints and skills, and let a frontier model do the rest. The results are good enough that many teams now believe their specs cover the full spectrum of requirements.
 
 Then the agent writes the tests too. It writes them from the same specification, and the CI pipeline turns green. At this point, ask yourself a simple question: who decided what the gate checks? If the answer is "the agent, from the spec", then the release gate is no longer under human control.
 
 This post is about that gap, and about a technology that most people building agents have never used, or tried once and put aside: Gherkin.
 
-__In short.__ A spec constrains what an agent generates. It does not control the actual behaviour of the resulting agentic system. When the tests come from the same spec as the code, a gap in the spec passes through both. Security practitioners learned long ago that a control has to sit outside the system it controls. Release gates for generated agentic systems need the same independence, that is: a short behavioural contract, owned by humans, out of reach of the coding agent, and run in CI before production. I believe that Gherkin fits this role better today than it ever did for deterministic software.
 
 ## Just an illusion: specify the tests
 
